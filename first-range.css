@@ -1,0 +1,106 @@
+.bucket {
+  background: var(--cream);
+  color: var(--pine);
+  border-radius: 0.5rem;
+  transform: rotate(2deg);
+  max-width: 26rem;
+  width: 96%;
+  margin: auto;
+  box-shadow: 0 0.9rem 1.5rem #0003;
+}
+.bucket div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding: 0.85rem 6%;
+  font-weight: 700;
+}
+.bucket .stub {
+  background: var(--lime);
+  border-radius: 0.5rem 0.5rem 0 0;
+  border-bottom: 2px dashed var(--pine);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.stub b {
+  font:
+    700 2.6rem/1 Poster,
+    sans-serif;
+}
+.bucket div + div + div {
+  border-top: 1px solid #193c2825;
+}
+.bucket span[aria-hidden] {
+  display: flex;
+  gap: 0.26rem;
+}
+.bucket i {
+  width: clamp(1rem, 4.7vw, 1.6rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(#0a331515 24%, transparent 30%) 0 0/4px 4px,
+    radial-gradient(circle at 36% 25%, white 25%, #d8e0d1 68%, #809483);
+  box-shadow: 1px 3px 3px #132f2540;
+}
+#first-score select {
+  width: 10.5rem;
+  min-width: 0;
+}
+#first-score button {
+  width: 100%;
+}
+#first-save {
+  background: var(--ink);
+  color: var(--paper);
+}
+#first-score small {
+  margin-top: 0.7rem;
+}
+.again {
+  max-width: 41rem;
+  margin-bottom: 3rem;
+}
+.again p {
+  margin-top: 0.7rem;
+}
+.print-brand,
+#first-fields:not([hidden]) + #paper-card {
+  display: none;
+}
+@media (max-width: 400px) {
+  .bucket {
+    transform: none;
+    width: 100%;
+  }
+  .bucket div {
+    padding: 0.7rem 4%;
+  }
+}
+@media print {
+  .bucket,
+  .again,
+  #first-fields,
+  .sheet-intro p,
+  .sheet .routines {
+    display: none;
+  }
+  .print-brand,
+  #first-fields:not([hidden]) + #paper-card {
+    display: block;
+  }
+  #paper-card p {
+    display: inline-block;
+    margin-right: 1em;
+  }
+  .sheet p {
+    font: 10pt/1.35 system-ui;
+  }
+  .print-brand {
+    font: 700 10pt system-ui;
+    margin-top: 8pt;
+  }
+}
+@page {margin: 0.55in}

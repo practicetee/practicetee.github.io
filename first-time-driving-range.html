@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+    <meta name="referrer" content="no-referrer">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>First Time at the Driving Range? A 15-Ball Beginner Plan | Practice Tee</title>
+    <meta name="description" content="What to bring, what to ask at the counter and how to hit your first 15 range balls with one club. Try the free printable beginner golf scorecard.">
+    <link rel="canonical" href="https://practicetee.app/first-time-driving-range.html">
+    <meta property="og:title" content="Your first 15 balls at the driving range">
+    <meta property="og:description" content="Bring one iron. Follow three sets of five balls, then save a score to beat next time.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://practicetee.app/first-time-driving-range.html">
+    <meta property="og:image" content="https://practicetee.app/field.jpg">
+    <link rel="icon" href="tee-icon.png" />
+    <link rel="preload" href="poster.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="practice.css" />
+    <link rel="stylesheet" href="product.css" />
+    <link rel="stylesheet" href="routine.css" />
+    <link rel="stylesheet" href="first-range.css">
+    <script defer src="first-range.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav class="wrap" aria-label="Main">
+        <a class="brand" href="index.html"
+          ><img src="tee-icon.png" width="36" height="36" alt="" />Practice Tee</a
+        >
+        <a class="shortcut" href="weekly-golf-practice-plan.html">Weekly plan</a>
+        <a class="shortcut" href="index.html#planner">Free planner</a>
+        <a
+          class="download"
+          href="https://apps.apple.com/us/app/practice-tee-golf-drills/id6840779401"
+        >
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" />
+          </svg>
+          <span>Download<span class="long"> for iPhone</span></span>
+        </a>
+      </nav>
+    </header>
+    <main class="sheet">
+      <div class="sheet-intro">
+        <div class="wrap">
+          <div>
+            <h1>First time at the <em>driving range?</em></h1>
+            <p>Start with one 8-iron or pitching wedge and a small bucket. Hit five easy shots, then see how many of the next ten feel clean. Distance can wait.</p>
+            <a href="#first-score">Use the free scorecard ↓</a>
+          </div>
+          <div class="bucket">
+            <div class="stub"><b>15 balls</b><span>One club</span></div>
+            <div><span>Warm up</span><span aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div><div><span>Find the middle</span><span aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div><div><span>Try again</span><span aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div>
+          </div>
+        </div>
+      </div>
+      <div class="wrap">
+        <div class="playbook">
+          <div class="instructions">
+            <section>
+              <h2>What do I bring?</h2>
+              <p>Wear shoes with good grip. Check whether you need to book and whether the range lends clubs for your playing hand. The range supplies the balls.</p>
+              <p>At the counter, try asking <q>It’s my first time. Can I borrow an 8-iron, and can you show me where to get balls and hit?</q></p>
+            </section>
+            <section>
+              <h2>Find your bay</h2>
+              <p>Your bay is your hitting space. Stay inside it and check behind you before every swing. Keep friends clear of the swing area. Never walk out onto the range to pick up a ball. Follow the posted rules.</p>
+            </section>
+            <section>
+              <h2>Balls 1–5 · Warm up</h2>
+              <p>Before you hit, make 10 shoulder turns, 10 arm circles and 10 easy practice swings. Pick a nearby flag for direction. Hit five easy shots without keeping score.</p>
+            </section>
+            <section>
+              <h2>Balls 6–10 · Hip to Hip</h2>
+              <p>Take the club back until your hands reach hip height. Swing through until your hands reach hip height on the other side. Hold that finish for one second.</p>
+              <p>Count a shot if it feels soft in your hands and you hear a crisp click. A dull thud or a sting in your hands usually means you missed the middle. If you’re unsure, leave that shot out of the count.</p>
+            </section>
+            <section>
+              <h2>Balls 11–15 · Repeat the test</h2>
+              <p>Use the same club, flag and short swing. Count clean hits again. If you hit two in the first set and three in the second, write down 5 out of 10. Next time, aim for six.</p>
+            </section>
+          </div>
+          <section class="tally" id="first-score" aria-labelledby="score-title">
+            <h2 id="score-title">Clean hits</h2>
+            <p>Count only the last ten balls. Enter one number after each set.</p>
+            <div id="first-fields" hidden>
+              <label>Club<select id="first-club"><option>8-iron</option><option>Pitching wedge</option></select></label>
+              <label>Balls 6–10<select id="first-a"><option value="">Unscored</option></select></label>
+              <label>Balls 11–15<select id="first-b"><option value="">Unscored</option></select></label>
+              <output id="first-result" aria-live="polite" for="first-a first-b"></output>
+              <button id="first-save" type="button">Save card</button>
+              <button id="first-print" type="button">Print or save PDF</button>
+              <small>Scores clear on reload. They stay on this page unless you save a copy. They don’t transfer to the app.</small>
+            </div>
+            <div id="paper-card"><p>Club ______________</p><p>Balls 6–10 &nbsp; ___ / 5</p><p>Balls 11–15 &nbsp; ___ / 5</p><p>Total &nbsp; ___ / 10</p></div>
+            <a class="print-brand" href="index.html">Practice Tee · practicetee.app</a>
+          </section>
+        </div>
+        <section class="again">
+          <h2>Do I need to finish the bucket?</h2>
+          <p>No. If you still feel fresh, take a break and repeat the last ten balls. Keep the scores separate so you can compare equal sets. Once you’re ready to switch clubs, try the <a href="30-ball-driving-range-routine.html">30-ball range routine</a>.</p>
+        </section>
+        <aside id="subscriptions">
+          <div>
+            <h2>Bring a plan next time</h2>
+            <p>Practice Tee on iPhone builds a week around the shots you want to improve. Subscribe to follow one drill at a time and keep personal bests in the app.</p>
+            <small>The web scorecard is free. US app subscriptions · $39.99/year or $9.99/month</small>
+          </div>
+          <a
+            class="action install"
+            href="https://apps.apple.com/us/app/practice-tee-golf-drills/id6840779401"
+            >Download for iPhone</a
+          >
+        </aside>
+        <section class="routines">
+          <h2>More ways to practice</h2>
+          <a href="golf-warm-up-before-a-round.html">Pre-round golf warm-up <span>Calculate when to arrive for your tee time</span></a>
+          <a href="index.html#planner"
+            >Build a free practice session <span>30, 45 or 60 minutes</span></a
+          >
+          <a href="weekly-golf-practice-plan.html"
+            >Free weekly golf practice plan <span>Choose your days and print</span></a
+          >
+          <a href="putting-at-home.html"
+            >Putting practice at home <span>Two books and a coin</span></a
+          >
+          <a href="chipping-landing-spot-drill.html"
+            >Chipping distance control <span>Land 6 of 12 in a circle</span></a
+          >
+          <a href="putting-distance-control.html"
+            >Putting distance control <span>12 putts from 10 to 25 feet</span></a
+          >
+          <a href="clock-putting-drill.html"
+            >Round the Clock putting drill <span>15 putts from 3 to 7 feet</span></a
+          >
+        </section>
+      </div>
+    </main>
+    <footer class="wrap">
+      <a href="support.html">Support</a><a href="privacy.html">Privacy</a>
+    </footer>
+  </body>
+</html>
