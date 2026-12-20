@@ -14,13 +14,15 @@
 <meta property="og:description" content="Build a practice session for the time and greens you have. Try a free range or putting drill and take a score to beat into your next visit.">
 <meta property="og:image" content="https://practicetee.app/field.jpg">
 <link rel="icon" href="tee-icon.png">
+<link rel="preload" as="image" href="yardage.svg" fetchpriority="high">
 <link rel="preload" href="poster.woff2" as="font" type="font/woff2" crossorigin>
 
 <link rel="stylesheet" href="practice.css">
 
 <link rel="preload" href="sans.woff2" as="font" type="font/woff2" crossorigin>
-<script defer src="practice.js"></script>
+<script defer src="practice.js?v=fairway1"></script>
 <link rel="stylesheet" href="product.css">
+<link rel="stylesheet" href="fairway.css">
 </head>
 <body id="top">
 
@@ -28,8 +30,9 @@
 <header>
   <nav class="wrap" aria-label="Main">
     <a class="brand" href="#top"><img src="tee-icon.png" width="36" height="36" alt="">Practice Tee</a>
-    <a class="shortcut" href="#app">App preview</a>
-    <a class="shortcut" hidden href="#challenge">Three Flags</a><a class="shortcut" href="#planner">Free planner</a>
+    <a class="shortcut" href="#app">How it works</a>
+    <a class="shortcut" href="#planner"><span>Free&nbsp;</span>planner</a>
+    <a class="shortcut" href="#library">Practice guides</a>
     <a class="download" href="https://apps.apple.com/us/app/practice-tee-golf-drills/id6840779401">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
       <span>Download<span class="long"> for iPhone</span></span>
@@ -37,57 +40,45 @@
   </nav>
 </header>
 <div class="hero">
-  <section class="spread" aria-labelledby="intro-title">
-    <div class="lead">
-      <h1 id="intro-title">Give every<br><em>ball a job.</em></h1>
-      <p class="promise">Did that bucket make you better? Get a golf practice plan built around your miss and a score to beat next time.</p>
-      <div class="offer">
-        <a class="scan" href="https://apps.apple.com/us/app/practice-tee-golf-drills/id6840779401">
-          <img src="download.svg" alt="" width="135" height="135">
-          <span><b>Download for iPhone</b><span class="scan-hint">Scan or open the US App Store</span></span>
-        </a>
+  <section class="launch" aria-labelledby="intro-title">
+    <div class="launch-inner">
+      <div class="headline">
+        <h1 id="intro-title">Give every<br><em>ball a job.</em></h1>
+        <p>Get a weekly golf practice plan built around your misses. Follow one drill at a time and leave with a score to beat.</p>
+        <div class="get-app">
+          <a class="primary" href="https://apps.apple.com/us/app/practice-tee-golf-drills/id6840779401">Download for iPhone <span aria-hidden="true">↗</span></a>
+          <a class="secondary" href="#planner">Try the free planner <span aria-hidden="true">↓</span></a>
+        </div>
       </div>
-    </div>
-    <div class="demo" id="app">
-      <div class="switch" role="group" aria-label="Preview app screens" hidden>
-        <button aria-pressed="true">Plan</button><button aria-pressed="false">Drill</button>
-        <button aria-pressed="false">Best</button><button aria-pressed="false">Progress</button>
+      <div class="stage">
+        <div class="landscape" aria-hidden="true"></div>
+        <div class="device"><img fetchpriority="high" src="screenshots/web/01-plan-for-every-visit.webp" alt="60-minute practice session covering approach shots, chipping and putting"></div>
       </div>
-      <div class="caption" aria-live="polite">
-        <p>One hour today? Spend 30 minutes on the range, then 15 each on chipping and putting.</p>
-        <p hidden>Hit 12 drives between two markers. Enter one score when you’re done.</p>
-        <p hidden>In this example, 4 of 10 is your best on the Approach Test. Can you hit 5 next time?</p>
-        <p hidden>See which days you practiced and what you worked on. This example covers 14 visits.</p>
-      </div>
-      <div class="phone">
-        <img fetchpriority="high" src="screenshots/web/01-plan-for-every-visit.webp" alt="60-minute practice session covering approach shots, chipping and putting">
-        <img hidden loading="lazy" src="screenshots/web/02-one-screen-one-score.webp" alt="Trouble Side drill with one score for 12 drives">
-        <img hidden loading="lazy" src="screenshots/web/04-know-where-you-stand.webp" alt="Session summary showing a personal best of four of ten on the Approach Test">
-        <img hidden loading="lazy" src="screenshots/web/05-see-the-work-add-up.webp" alt="Progress calendar showing 14 sessions, 221 balls and 4 hours"></div>
     </div>
   </section>
-  <section class="value wrap" aria-labelledby="week">
-    <h2 id="week">What do I work on tomorrow?</h2>
-    <div>
-      <p>Keep missing greens? Start with approach shots. Practice Tee: Golf Drills builds a weekly practice plan for iPhone around the shots that give you trouble.</p>
-      <p>Pick your practice days and how long you have. The app draws from 80 drills and games and gives you one short skill test per visit. Hit 4 greens out of 10 on the Approach Test? Next time, aim for 5.</p>
-      <a href="#planner" class="link">Plan a free session</a> <a class="link week-link" href="weekly-golf-practice-plan.html">Build a week</a>
-    </div>
-  </section>
-  <section class="challenge" id="challenge" aria-labelledby="challenge-title" hidden>
-    <div class="field" role="img" aria-label="A golfer at the practice range in afternoon light"></div>
-    <div class="game">
-      <h2 id="challenge-title">Hit 5 greens<br>in 12 shots.</h2>
-      <p>Try Three Flags on the driving range. Change targets after every ball and count how many shots finish on the green.</p>
-      <div class="balls" aria-hidden="true"></div>
-      <button id="play">Play the free 10-minute drill</button>
+  <section class="walk" id="app" aria-labelledby="walk-title">
+    <div class="walk-inner">
+      <div class="tour-copy">
+        <p class="eyeline">Inside Practice Tee</p>
+        <h2 id="walk-title">What do I <br>work on today?</h2>
+        <div class="chapters">
+          <section><h3>Plan around your miss</h3><p>Missing greens? Start with 30 minutes of approach shots. Spend 15 each on chipping and putting. Swap a drill or change the focus anytime.</p></section>
+          <section><h3>Take one drill to the range</h3><p>Pick a fairway and a side to avoid. Hit 12 drives. Count the ones in the fairway or on the safe side, then tap your score.</p></section>
+          <section><h3>Set a score to beat</h3><p>Your best on this Approach Test is 4 of 10. Aim for 5 next time. Repeat the same test to see if you’re improving.</p></section>
+          <section><h3>See the work add up</h3><p>Look back at the days you practiced, the balls you hit and the time you spent. This example covers 14 sessions and 221 balls.</p></section>
+        </div>
+      </div>
+      <div class="viewer">
+        <div class="device" id="screen"><img loading="lazy" src="screenshots/web/01-plan-for-every-visit.webp" alt="60-minute practice session covering approach shots, chipping and putting"><img hidden loading="lazy" src="screenshots/web/02-one-screen-one-score.webp" alt="Trouble Side drill with one score for 12 drives"><img hidden loading="lazy" src="screenshots/web/04-know-where-you-stand.webp" alt="Session summary showing a personal best of four of ten on the Approach Test"><img hidden loading="lazy" src="screenshots/web/05-see-the-work-add-up.webp" alt="Progress calendar showing 14 sessions, 221 balls and 4 hours"></div>
+        <div class="tour-label" aria-live="polite">01 / 04 · Weekly plan</div>
+      </div>
     </div>
   </section>
 </div>
 <main class="wrap" id="planner" tabindex="-1" aria-labelledby="planner-heading">
   <div class="intro">
     <h2 id="planner-heading">Free golf practice planner</h2>
-    <p>Choose 30, 45 or 60 minutes. Play here or save a copy for the course. Your scores clear when you change the plan or reload.</p>
+    <p>Choose your time, practice areas and focus. Run a session here or print it for the course. Save your scores before changing plans or leaving. Web scores stay separate from the app.</p>
   </div>
   <form hidden id="builder" tabindex="-1">
     <fieldset><legend>Time</legend>
@@ -132,24 +123,22 @@
       <a href="#builder">Edit plan</a>
     </div>
   </section>
-  <section class="routines" aria-labelledby="routines-heading">
-    <h2 id="routines-heading">More ways to practice</h2>
-          <a href="break-100-golf-practice-plan.html">Break 100 practice plan <span>Build a week around the shots you lose</span></a>
-          <a href="driving-range-bucket-planner.html">Driving range bucket planner <span>Split 15 to 120 balls into drills</span></a>
-          <a href="first-time-driving-range.html">First time at the driving range? <span>One club and a 15-ball scorecard</span></a>
-          <a href="golf-warm-up-before-a-round.html">Pre-round golf warm-up <span>Calculate when to arrive for your tee time</span></a>
-    <a href="weekly-golf-practice-plan.html">Free weekly golf practice plan <span>Choose your days and print</span></a>
-    <a href="30-ball-driving-range-routine.html">30-ball driving range routine <span>Approach shots and drives</span></a>
-    <a href="putting-at-home.html">Putting practice at home <span>Two books and a coin</span></a>
-    <a href="chipping-landing-spot-drill.html">Chipping distance control <span>Land 6 of 12 in a circle</span></a>
-    <a href="putting-distance-control.html">Putting distance control <span>12 putts from 10 to 25 feet</span></a>
-    <a href="clock-putting-drill.html">Round the Clock putting drill <span>15 putts from 3 to 7 feet</span></a>
-  </section>
-  <aside id="subscriptions">
-  <div><h2>Plan the rest of your week</h2><p>Subscribe for personalized weekly sessions, a practice calendar and your personal best on each scored drill. No account or ads.</p><small>US subscriptions · $39.99/year or $9.99/month</small></div>
-  <a class="action install" href="https://apps.apple.com/us/app/practice-tee-golf-drills/id6840779401">Download for iPhone</a>
-</aside>
 </main>
+<section class="finish" id="subscriptions" aria-labelledby="finish-title">
+  <div class="finish-inner">
+    <div>
+      <h2 id="finish-title">Next visit, <em>beat your best.</em></h2>
+      <p>Choose from 80 drills and games. Track your weekly practice and personal bests on iPhone.</p>
+      <a class="primary" href="https://apps.apple.com/us/app/practice-tee-golf-drills/id6840779401">Download for iPhone <span aria-hidden="true">↗</span></a>
+      <small>US app subscriptions · $39.99/year or $9.99/month</small>
+    </div>
+    <a class="code" href="https://apps.apple.com/us/app/practice-tee-golf-drills/id6840779401"><img src="download.svg" width="156" height="156" alt="Scan with your iPhone or open the App Store"></a>
+  </div>
+</section>
+<section id="library" class="library wrap" aria-labelledby="library-title">
+  <h2 id="library-title">Free practice guides</h2>
+  <div><section><h3>Build a plan</h3><a href="break-100-golf-practice-plan.html">Break 100 practice plan <span>Build a week around the shots you lose</span></a><a href="weekly-golf-practice-plan.html">Free weekly golf practice plan <span>Choose your days and print</span></a><a href="golf-warm-up-before-a-round.html">Pre-round golf warm-up <span>Calculate when to arrive for your tee time</span></a></section><section><h3>At the range</h3><a href="driving-range-bucket-planner.html">Driving range bucket planner <span>Split 15 to 120 balls into drills</span></a><a href="first-time-driving-range.html">First time at the driving range? <span>One club and a 15-ball scorecard</span></a><a href="30-ball-driving-range-routine.html">30-ball driving range routine <span>Approach shots and drives</span></a></section><section><h3>Around the green</h3><a href="putting-at-home.html">Putting practice at home <span>Two books and a coin</span></a><a href="chipping-landing-spot-drill.html">Chipping distance control <span>Land 6 of 12 in a circle</span></a><a href="putting-distance-control.html">Putting distance control <span>12 putts from 10 to 25 feet</span></a><a href="clock-putting-drill.html">Round the Clock putting drill <span>15 putts from 3 to 7 feet</span></a></section></div>
+</section>
 <dialog id="session" aria-labelledby="current">
   <form method="dialog"><span id="position"></span><button>Close</button></form>
   <div id="step"></div>

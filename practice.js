@@ -33,16 +33,22 @@ const areas = {
     label: 'chipping',
     skills: ['Chip distance', 'Club selection', 'Chip contact'],
     games: [
-      ['Chip to a Circle', null, (n) => `Land ${n / 2} of ${n} chips inside the circle.`],
+      [
+        'Chip to a Circle',
+        null,
+        (n) => `Land ${n / 2} of ${n} chips inside the circle.`,
+      ],
       [
         'Three Clubs',
         'Stand on short grass 2 steps off the green, 15 to 20 yards from the hole. Cycle through an 8 iron, pitching wedge and sand wedge. Land the first just on the green, the second halfway and the third closer to the hole.',
-        (n) => `Finish ${Math.ceil(0.5 * n)} of ${n} chips within two putter lengths of the hole.`,
+        (n) =>
+          `Finish ${Math.ceil(0.5 * n)} of ${n} chips within two putter lengths of the hole.`,
       ],
       [
         'Towel Landing',
         'Start 3 to 5 yards off the green, 15 to 20 yards from the hole. Lay a towel a yard onto the green on your line, or mark its corners with tees. Chip with a 9 iron or pitching wedge.',
-        (n) => `Land ${n / 2} of ${n} chips on the towel or inside the markers.`,
+        (n) =>
+          `Land ${n / 2} of ${n} chips on the towel or inside the markers.`,
       ],
     ],
   },
@@ -58,12 +64,14 @@ const areas = {
       [
         'Just Past',
         'Place a tee 18 inches past the hole. Putt once each from 10, 15, 20 and 25 feet on that line. Repeat in a different order each round.',
-        (n) => `Get ${n / 2} of ${n} putts in the hole or stopped between the hole and the tee.`,
+        (n) =>
+          `Get ${n / 2} of ${n} putts in the hole or stopped between the hole and the tee.`,
       ],
       [
         '3-6-9',
         'Line up tees or markers 3, 6 and 9 feet from a hole. Putt once from each, nearest first. Move the markers to a different hole for each round.',
-        (n) => `Hole ${Math.ceil(0.47 * n)} of ${n} putts over ${n / 3} rounds.`,
+        (n) =>
+          `Hole ${Math.ceil(0.47 * n)} of ${n} putts over ${n / 3} rounds.`,
       ],
     ],
   },
@@ -85,11 +93,15 @@ function build(minutes, selected, focus) {
     const order = [first, ...[0, 1, 2].filter((j) => j !== first)]
     const steps = order.slice(0, count).map((game, k) => {
       const bonus =
-        priority === area && !k && count > 1 ? Math.min(4, Math.floor(duration / count) - 9) : 0
+        priority === area && !k && count > 1
+          ? Math.min(4, Math.floor(duration / count) - 9)
+          : 0
       const time = Math.ceil(remaining / (count - k)) + bonus
       remaining -= time
       const [name, setup, score] = areas[area].games[game]
-      const unit = { range: [3, 2, 1], chip: [2, 3, 2], putt: [5, 4, 3] }[area][game]
+      const unit = { range: [3, 2, 1], chip: [2, 3, 2], putt: [5, 4, 3] }[area][
+        game
+      ]
       const work = time - (k ? 0 : area === 'range' ? 4 : 2)
       const shots = Math.max(
         unit * 2,
@@ -108,13 +120,18 @@ function build(minutes, selected, focus) {
 const scores = []
 let renderedPlan
 function render() {
-  const selected = Array.from(form.querySelectorAll(':checked[name=area]'), (el) => el.value)
+  const selected = Array.from(
+    form.querySelectorAll(':checked[name=area]'),
+    (el) => el.value,
+  )
   const previous = select.value
   if (select.dataset.areas !== selected.join()) {
     select.dataset.areas = selected.join()
     select.replaceChildren(new Option('Balanced practice', 'mix'))
     for (const key of selected) {
-      areas[key].skills.forEach((label, i) => select.add(new Option(label, key + '-' + i)))
+      areas[key].skills.forEach((label, i) =>
+        select.add(new Option(label, key + '-' + i)),
+      )
     }
     if (Array.from(select.options).some((option) => option.value === previous))
       select.value = previous
@@ -126,11 +143,13 @@ function render() {
   if (renderedPlan === signature) return
   renderedPlan = signature
   scores.length = 0
-  document.querySelector('#title').textContent = minutes + '-minute golf practice plan'
+  document.querySelector('#title').textContent =
+    minutes + '-minute golf practice plan'
   document.querySelector('#summary').textContent = plan
     .map((stop) => stop.duration + ' min ' + areas[stop.area].label)
     .join(' · ')
-  document.querySelector('#jump').textContent = 'View my ' + minutes + '-minute plan'
+  document.querySelector('#jump').textContent =
+    'View my ' + minutes + '-minute plan'
   list.replaceChildren()
   for (const { area, steps } of plan) {
     steps.forEach(({ name, time, shots, setup, goal }, i) => {
@@ -166,15 +185,29 @@ document.querySelector('#print').onclick = () => window.print()
 function savePlan() {
   const lines = [
     'Practice Tee',
-    ...Array.from(document.querySelectorAll('#plan > h2, #plan > p'), (el) => el.textContent),
+    ...Array.from(
+      document.querySelectorAll('#plan > h2, #plan > p'),
+      (el) => el.textContent,
+    ),
   ]
   Array.from(list.children).forEach((row, i) => {
     const [title, ...details] = row.children
-    lines.push('', i + 1 + '. ' + title.textContent, ...details.map((el) => el.textContent))
+    lines.push(
+      '',
+      i + 1 + '. ' + title.textContent,
+      ...details.map((el) => el.textContent),
+    )
     if (scores.length || session.open)
-      lines.push(scores[i] == null ? 'Unscored' : 'Score ' + scores[i] + ' of ' + row.dataset.shots)
+      lines.push(
+        scores[i] == null
+          ? 'Unscored'
+          : 'Score ' + scores[i] + ' of ' + row.dataset.shots,
+      )
   })
-  saveText('practice-tee-' + form.elements.minutes.value + '-min.txt', lines.join('\n'))
+  saveText(
+    'practice-tee-' + form.elements.minutes.value + '-min.txt',
+    lines.join('\n'),
+  )
 }
 document.querySelector('#save').onclick = savePlan
 
@@ -187,60 +220,99 @@ function saveText(filename, text) {
   setTimeout(() => URL.revokeObjectURL(link.href), 30000)
 }
 
-const previews = document.querySelectorAll('.phone img')
-const screens = document.querySelectorAll('.switch button')
-const captions = document.querySelectorAll('.caption p')
-const strip = document.querySelector('.switch')
-const phone = document.querySelector('.phone')
-let activeScreen = 0
-screens.forEach((button, index) => {
-  button.onclick = () => {
-    phone.style.setProperty('--direction', index > activeScreen ? '9px' : '-9px')
-    activeScreen = index
-    strip.style.setProperty('--offset', index * 100 + '%')
-    previews.forEach((image, i) => {
-      image.hidden = i !== index
-      captions[i].hidden = i !== index
-    })
-    screens.forEach((tab, i) => tab.setAttribute('aria-pressed', i === index))
-    // Keep the example score visible when the preview starts halfway down a phone.
-    if (innerWidth <= 850 && strip.getBoundingClientRect().top > innerHeight * 0.3) {
-      strip.scrollIntoView({
-        block: 'start',
-        behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
-      })
-    }
+// Keep the complete walkthrough readable without JavaScript.
+const chapters = [...document.querySelectorAll('.chapters section')]
+const tourScreen = document.querySelector('#screen')
+const shots = [...tourScreen.querySelectorAll('img')]
+const caption = document.querySelector('.tour-label')
+const names = ['Weekly plan', 'Trouble Side', 'Personal best', 'Progress']
+let active = 0
+const controls = chapters.map((chapter, index) => {
+  const h = chapter.querySelector('h3')
+  const text = chapter.querySelector('p')
+  text.id = 'chapter-' + index
+  const button = document.createElement('button')
+  button.type = 'button'
+  const full = document.createElement('span')
+  full.textContent = h.textContent
+  const brief = document.createElement('span')
+  brief.textContent = ['Plan', 'Drill', 'Best', 'Progress'][index]
+  button.append(full, brief)
+  if (index === 2) {
+    const meter = document.createElement('span')
+    meter.className = 'target-meter'
+    meter.setAttribute('aria-hidden', 'true')
+    for (let i = 0; i < 10; i++) meter.append(document.createElement('i'))
+    text.append(meter)
   }
+  button.setAttribute('aria-controls', text.id + ' screen')
+  h.replaceChildren(button)
+  button.onclick = () => choose(index)
+  button.onkeydown = (event) => {
+    if (
+      ![
+        'ArrowDown',
+        'ArrowUp',
+        'ArrowLeft',
+        'ArrowRight',
+        'Home',
+        'End',
+      ].includes(event.key)
+    )
+      return
+    event.preventDefault()
+    const next =
+      event.key === 'Home'
+        ? 0
+        : event.key === 'End'
+          ? 3
+          : (index +
+              (['ArrowRight', 'ArrowDown'].includes(event.key) ? 1 : 3)) %
+            4
+    choose(next)
+    controls[next].focus({ preventScroll: true })
+  }
+  return button
 })
-strip.hidden = false
-function movePreview(delta) {
-  const target = screens[(activeScreen + delta + screens.length) % screens.length]
-  target.click()
-  return target
+function choose(index) {
+  active = index
+  chapters.forEach((chapter, i) => {
+    controls[i].setAttribute('aria-expanded', String(i === active))
+    chapter.querySelector('p').hidden = shots[i].hidden = i !== active
+  })
+  caption.textContent = '0' + (index + 1) + ' / 04 · ' + names[index]
 }
-strip.addEventListener('keydown', (event) => {
-  if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
-  if (!['ArrowRight', 'ArrowLeft'].includes(event.key)) return
-  event.preventDefault()
-  movePreview(event.key === 'ArrowRight' ? 1 : -1).focus({ preventScroll: true })
-})
+document.querySelector('.chapters').classList.add('ready')
+choose(0)
 let touch
-phone.addEventListener(
+tourScreen.addEventListener(
   'touchstart',
-  (event) => {
-    touch = event.touches.length === 1 ? event.touches[0] : null
+  (e) => {
+    touch = e.touches.length === 1 ? e.touches[0] : null
   },
   { passive: true },
 )
-phone.addEventListener('touchend', (event) => {
+tourScreen.addEventListener('touchend', (e) => {
   if (!touch) return
-  const end = event.changedTouches[0]
-  const dx = end.clientX - touch.clientX
-  const dy = end.clientY - touch.clientY
+  const dx = e.changedTouches[0].clientX - touch.clientX
+  const dy = e.changedTouches[0].clientY - touch.clientY
   touch = null
-  if (Math.abs(dx) > 48 && Math.abs(dx) > 1.5 * Math.abs(dy)) movePreview(dx < 0 ? 1 : -1)
+  if (Math.abs(dx) > 48 && Math.abs(dx) > 1.5 * Math.abs(dy))
+    choose((active + (dx < 0 ? 1 : 3)) % 4)
 })
-
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries)
+        if (entry.isIntersecting) {
+          entry.target.classList.add('entered')
+          observer.unobserve(entry.target)
+        }
+    },
+    { threshold: 0.12 },
+  )
+  observer.observe(document.querySelector('.viewer'))
+}
 // One optional score per set. Keep scores in this page only.
 const session = document.querySelector('#session')
 const step = document.querySelector('#step')
@@ -249,21 +321,20 @@ const back = document.querySelector('#back')
 const next = document.querySelector('#next')
 const download = document.querySelector('.download')
 const nav = download.parentNode
-const offer = document.querySelector('.offer')
-if (offer && 'IntersectionObserver' in window) {
-  new IntersectionObserver(
+// Keep one primary action on small screens, including when the session closes.
+if ('IntersectionObserver' in window) {
+  const showHeaderAction = new IntersectionObserver(
     ([entry]) => {
-      nav.classList.toggle('offer-visible', entry.isIntersecting)
+      nav.classList.toggle(
+        'in-view',
+        entry.isIntersecting && document.activeElement !== download,
+      )
     },
-    { rootMargin: '-75px 0px 0px' },
-  ).observe(offer)
+    { rootMargin: '-80px 0px 0px', threshold: 0.5 },
+  )
+  showHeaderAction.observe(document.querySelector('.get-app .primary'))
 }
 let cursor = 0
-let challenge = false
-const quickScores = []
-const quickDrill = examples[0].cloneNode(true)
-quickDrill.dataset.shots = 12
-
 // The header is inert inside a modal. Reuse its link on the final screen.
 function restoreDownload() {
   if (download.parentNode !== nav) nav.append(download)
@@ -274,10 +345,10 @@ session.addEventListener('close', () => {
 
 function showStep(index) {
   restoreDownload()
-  session.classList.toggle('recap', index === (challenge ? 1 : list.children.length))
+  session.classList.toggle('recap', index === list.children.length)
   cursor = index
-  const rows = challenge ? [quickDrill] : Array.from(list.children)
-  const results = challenge ? quickScores : scores
+  const rows = Array.from(list.children)
+  const results = scores
   const row = rows[index]
   const heading = document.createElement('h2')
   heading.id = 'current'
@@ -291,10 +362,11 @@ function showStep(index) {
   if (row) {
     back.textContent = 'Previous'
     heading.textContent = row.querySelector('h3').firstChild.textContent
-    for (const el of row.querySelectorAll('p,strong')) step.append(el.cloneNode(true))
+    for (const el of row.querySelectorAll('p,strong'))
+      step.append(el.cloneNode(true))
     const label = document.createElement('label')
     label.htmlFor = 'score'
-    label.textContent = challenge ? 'How many shots finished on target?' : 'How many counted? (optional)'
+    label.textContent = 'How many counted? (optional)'
     const score = document.createElement('select')
     score.id = label.htmlFor
     score.add(new Option('Skip score', ''))
@@ -306,11 +378,8 @@ function showStep(index) {
       results[index] = score.value === '' ? null : Number(score.value)
     }
     step.append(label, score)
-    next.textContent = challenge
-      ? 'See result'
-      : index === rows.length - 1
-        ? 'Finish session'
-        : 'Next drill'
+    next.textContent =
+      index === rows.length - 1 ? 'Finish session' : 'Next drill'
   } else {
     showRecap(heading, rows, results)
   }
@@ -320,20 +389,10 @@ function showStep(index) {
 }
 
 start.hidden = typeof session.showModal !== 'function'
-start.onclick = () => {
-  challenge = false
-  showStep(0)
-}
-document.querySelector('.challenge').hidden = start.hidden
-document.querySelector('a[href="#challenge"]').hidden = start.hidden
-document.querySelector('#play').onclick = () => {
-  challenge = true
-  quickScores.length = 0
-  showStep(0)
-}
+start.onclick = () => showStep(0)
 back.onclick = () => showStep(cursor - 1)
 next.onclick = () =>
-  cursor === (challenge ? 1 : list.children.length) ? session.close() : showStep(cursor + 1)
+  cursor === list.children.length ? session.close() : showStep(cursor + 1)
 
 // A wrapped sticky header can hide most of the page at accessibility sizes.
 if ('ResizeObserver' in window) {
@@ -346,60 +405,23 @@ if ('ResizeObserver' in window) {
   }).observe(nav)
 }
 
-const dots = document.querySelector('.balls')
-for (let i = 0; i < 12; i++) dots.append(document.createElement('i'))
 function showRecap(heading, rows, results) {
-  const value = results[0]
-  const skipped = value == null
-  const hit = value >= 5
-  heading.textContent = challenge
-    ? skipped
-      ? 'Three Flags · Unscored'
-      : hit
-        ? 'Target reached!'
-        : 'Your starting mark'
-    : 'Today’s practice'
+  heading.textContent = 'Today’s practice'
   const card = document.createElement('div')
   card.className = 'scorecard'
-  if (challenge) {
+  rows.forEach((row, i) => {
+    const line = document.createElement('div')
+    line.textContent = row.querySelector('h3').firstChild.textContent
     const score = document.createElement('b')
-    score.textContent = skipped ? 'No score entered' : value + ' / 12'
-    const message = document.createElement('span')
-    message.textContent = skipped
-      ? 'You can go back to add a score.'
-      : hit
-        ? value === 12
-          ? 'Perfect set. Try to repeat it.'
-          : value === 5
-            ? 'Right on the mark. Aim for 6 next time.'
-            : value - 5 + ' above your target of 5. Aim for ' + (value + 1) + ' next time.'
-        : 5 - value + ' short of 5. Try the same three flags next time.'
-    card.append(score, message)
-    if (!skipped) {
-      const marks = dots.cloneNode(true)
-      Array.from(marks.children).forEach((dot, i) => {
-        dot.classList.toggle('made', i < value)
-        dot.style.setProperty('--delay', i * 35 + 'ms')
-      })
-      card.append(marks)
-    }
-  } else {
-    rows.forEach((row, i) => {
-      const line = document.createElement('div')
-      line.textContent = row.querySelector('h3').firstChild.textContent
-      const score = document.createElement('b')
-      score.textContent = results[i] == null ? 'Unscored' : results[i] + ' / ' + row.dataset.shots
-      line.append(score)
-      card.append(line)
-    })
-  }
+    score.textContent =
+      results[i] == null ? 'Unscored' : results[i] + ' / ' + row.dataset.shots
+    line.append(score)
+    card.append(line)
+  })
   const proof = document.createElement('div')
   proof.className = 'proof'
   const prompt = document.createElement('strong')
   prompt.textContent = 'What will you beat next week?'
-  if (challenge && !skipped)
-    prompt.textContent =
-      value === 12 ? 'Can you do it again?' : 'Can you beat ' + value + ' next time?'
   const pitch = document.createElement('p')
   pitch.textContent =
     'Subscribe on iPhone for a weekly plan and a personal best to beat on each test.'
@@ -407,23 +429,15 @@ function showRecap(heading, rows, results) {
   sample.className = 'sample'
   const preview = document.createElement('img')
   preview.src = 'screenshots/web/04-know-where-you-stand.webp'
-  preview.alt = 'Example app result showing a best of 4 out of 10 for the Approach Test'
+  preview.alt =
+    'Example app result showing a best of 4 out of 10 for the Approach Test'
   sample.append(preview)
   const note = document.createElement('small')
   note.textContent = 'App example · Web scores don’t transfer.'
   proof.append(prompt, pitch, sample, note)
   const save = document.createElement('button')
-  save.textContent = challenge ? 'Save this drill' : 'Save plan and scores'
-  save.onclick = challenge
-    ? () => {
-        const lines = [
-          'Practice Tee · Three Flags · 10 min',
-          ...Array.from(quickDrill.querySelectorAll('p,strong'), (e) => e.textContent),
-          skipped ? 'Unscored' : 'Score ' + value + ' of 12',
-        ]
-        saveText('three-flags.txt', lines.join('\n'))
-      }
-    : savePlan
+  save.textContent = 'Save plan and scores'
+  save.onclick = savePlan
   step.append(card, proof, download, save)
   next.textContent = 'Done'
   back.textContent = 'Edit score'

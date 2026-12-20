@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 800" preserveAspectRatio="none" fill="none">
+<defs>
+ <path id="rough" d="M-46 867C29 672 215 675 280 510S234 260 354 97C461-49 652-96 845-36S959 294 865 390C716 543 697 572 720 740S286 956-46 867Z"/>
+ <path id="green" d="M57 879C156 689 298 766 365 538S304 284 441 119C531 10 767 7 826 135C882 258 808 338 696 447C557 583 681 706 584 796C478 894 189 858 57 879Z"/>
+ <pattern id="cut" width="96" height="96" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><rect width="48" height="96" fill="#fff" opacity=".047"/></pattern>
+ <pattern id="grass" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="2" cy="3" r=".7" fill="#e4fc96" opacity=".18"/></pattern>
+</defs>
+<g stroke="#7fb596" stroke-width="1.2" opacity=".32">
+ <use href="#rough" transform="translate(-20 -16)"/><use href="#rough" transform="translate(-39 -32)"/><use href="#rough" transform="translate(-59 -50)"/><use href="#rough" transform="translate(-78 -68)"/><use href="#rough" transform="translate(-99 -87)"/>
+</g>
+<use href="#rough" fill="#154b37"/><use href="#rough" fill="url(#grass)"/>
+<use href="#green" fill="#39784d"/><use href="#green" fill="url(#cut)"/>
+<path d="M565 302C497 270 493 183 555 130C608 84 754 75 778 182C804 299 703 369 639 335Z" fill="#89ac58"/>
+<path d="M565 286C519 267 496 188 564 134C619 91 750 93 770 186C791 283 710 353 649 329Z" fill="#a0c66a"/>
+<g fill="#f2e2af" stroke="#24573c" stroke-width="6">
+ <path d="M822 270C831 332 746 404 705 393C684 387 690 371 722 358C777 337 775 285 797 265Q816 247 822 270Z"/>
+ <path d="M438 106C454 58 527 22 557 30C596 41 555 64 513 77C483 87 486 135 455 134Q429 131 438 106Z"/>
+ <path d="M319 609C330 579 320 556 329 522C339 484 364 518 351 577C336 646 285 667 281 644C278 628 312 628 319 609Z"/>
+</g>
+<ellipse cx="706" cy="222" rx="10" ry="5" fill="#0a3627"/>
+<path d="M706 221l85 33" stroke="#183e26" opacity=".37" stroke-width="4"/>
+<path d="M706 222V95" stroke="#fffdf4" stroke-width="4"/>
+<path d="M708 95l68 21-68 22Z" fill="#ecff92"/>
+<path d="M185 848C436 733 843 584 706 222" stroke="#fffef3" stroke-width="2.4" stroke-dasharray="9 10"/>
+<circle cx="725" cy="308" r="11" fill="#fcfbef" stroke="#356046" stroke-width="2"/>
+</svg>
