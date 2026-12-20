@@ -1,0 +1,179 @@
+.sheet-intro .wrap {
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+}
+.ticket {
+  background: var(--cream);
+  color: var(--pine);
+  border-radius: 1.15rem;
+  color-scheme: light;
+  --paper: #fff;
+  --green: #10593d;
+  --panel: white;
+  --line: #a2b3aa;
+  --ink: var(--pine);
+}
+#settings {
+  padding: 1.25rem 1.4rem 0.55rem;
+}
+#settings > label,
+details label {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  font-weight: 650;
+}
+#tee,
+details select {
+  font: inherit;
+  background: white;
+  color: var(--pine);
+  border: 1px solid #75887b;
+  border-radius: 0.65rem;
+  min-height: 46px;
+  padding: 0.45rem 0.6rem;
+  width: 9rem;
+  max-width: 100%;
+}
+details select {
+  width: 5rem;
+  margin: 0.3rem 0 0.3rem auto;
+}
+#settings fieldset {
+  margin: 1rem 0 0.3rem;
+}
+#settings summary {
+  cursor: pointer;
+  padding: 0.7rem 0;
+  font-weight: 600;
+}
+.ticket :focus-visible {
+  outline: 3px solid #146042;
+  outline-offset: 2px;
+}
+.ticket .times input:focus-visible + span {
+  outline: 3px solid #146042;
+  outline-offset: 2px;
+}
+#arrival {
+  padding: 1rem 1.4rem 0;
+  border-top: 2px dashed #899e8c;
+  font-weight: 600;
+}
+#arrival b {
+  display: block;
+  font:
+    700 clamp(2.5rem, 5vw, 4.5rem) / 1.1 Poster,
+    sans-serif;
+  text-transform: uppercase;
+  letter-spacing: -0.015em;
+}
+#jump-time {
+  color: var(--pine);
+  font-weight: 700;
+  margin: 0 1.4rem 0.75rem;
+}
+#jump-time:focus-visible {
+  outline-color: var(--pine);
+}
+#timeline,
+.round-note {
+  margin: clamp(2rem, 5vw, 4rem) auto;
+  max-width: 45rem;
+}
+#gear,
+.round-note p {
+  margin-top: 0.75rem;
+}
+#gear {
+  color: var(--quiet);
+  font-weight: 650;
+}
+#steps {
+  margin: 1.3rem 0;
+}
+#steps section {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr);
+  gap: 1rem;
+  padding: 1rem 0;
+  border-top: 1px solid var(--line);
+  break-inside: avoid;
+}
+#steps strong {
+  color: var(--green);
+  font-variant-numeric: tabular-nums;
+}
+#steps h3 {
+  font-size: 1.1rem;
+  line-height: 1.35;
+}
+#steps p {
+  margin-top: 0.25rem;
+}
+@media (max-width: 850px) {
+  .sheet-intro .wrap {
+    grid-template-columns: 100%;
+  }
+  .sheet-intro .ticket {
+    max-width: 30rem;
+    width: 100%;
+    margin: auto;
+  }
+  .sheet-intro h1 {
+    font-size: clamp(2.4rem, 10.3vw, 4.5rem);
+    margin-bottom: 0.65rem;
+  }
+  .sheet-intro .wrap {
+    padding-block: 1.5rem;
+    gap: 1rem;
+  }
+  #settings {
+    padding: 1rem 1rem 0.2rem;
+  }
+  #arrival {
+    padding: 0.85rem 1rem 0;
+  }
+  #jump-time {
+    margin: 0 1rem 0.4rem;
+  }
+}
+@media (max-width: 32rem) {
+  #steps section {
+    grid-template-columns: 1fr;
+    gap: 0.2rem;
+  }
+}
+@media print {
+  .sheet-intro,
+  .round-note,
+  #print-time {
+    display: none;
+  }
+  #timeline {
+    margin: 0;
+    color: black;
+  }
+  #gear,
+  #steps strong {
+    color: black;
+  }
+  #steps section {
+    padding: 5pt 0;
+    grid-template-columns: 6rem 1fr;
+  }
+  #steps h3 {
+    font-size: 12pt;
+  }
+}
+#steps strong {
+  margin: 0;
+  background: none;
+  padding: 0;
+}
+@media screen {
+  .print-credit {display:none}
+}
+@media print {
+  .print-credit {border-top:1px solid #888;padding-top:8pt;font-size:10pt}
+  .print-credit a {color:inherit}
+}

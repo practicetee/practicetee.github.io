@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+    <meta name="referrer" content="no-referrer">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Golf Warm-Up Before a Round | Tee Time Calculator | Practice Tee</title>
+    <meta name="description" content="Enter your tee time to see when to arrive, which clubs to hit and when to head to the tee. Free printable 10, 20 and 30-minute golf warm-ups.">
+    <link rel="canonical" href="https://practicetee.app/golf-warm-up-before-a-round.html">
+    <meta property="og:title" content="When should I get to the golf course?">
+    <meta property="og:description" content="Work backward from your tee time. Get a free warm-up and a printable schedule.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://practicetee.app/golf-warm-up-before-a-round.html">
+    <meta property="og:image" content="https://practicetee.app/field.jpg">
+    <link rel="icon" href="tee-icon.png" />
+    <link rel="preload" href="poster.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="practice.css" />
+    <link rel="stylesheet" href="product.css" />
+    <link rel="stylesheet" href="routine.css" />
+    <link rel="stylesheet" href="warm-up.css">
+    <script defer src="warm-up.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav class="wrap" aria-label="Main">
+        <a class="brand" href="index.html"
+          ><img src="tee-icon.png" width="36" height="36" alt="" />Practice Tee</a
+        >
+        <a class="shortcut" href="weekly-golf-practice-plan.html">Weekly plan</a>
+        <a class="shortcut" href="index.html#planner">Free planner</a>
+        <a
+          class="download"
+          href="https://apps.apple.com/us/app/practice-tee-golf-drills/id6840779401"
+        >
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" />
+          </svg>
+          <span>Download<span class="long"> for iPhone</span></span>
+        </a>
+      </nav>
+    </header>
+    <main class="sheet">
+      <div class="sheet-intro">
+        <div class="wrap">
+          <div>
+            <h1>When should I <em>get to the course?</em></h1>
+            <p>Work back from your tee time. Allow time to check in, warm up and get to the first tee. Follow your course’s check-in rules if you need to be there earlier.</p>
+          </div>
+          <div class="ticket">
+            <div id="settings" hidden>
+              <label>Tee time <input type="time" id="tee" value="09:00" required></label>
+              <fieldset>
+                <legend>Warm-up</legend>
+                <div class="times">
+                  <label><input type="radio" name="length" value="10"><span>10 min</span></label>
+                  <label><input type="radio" name="length" value="20" checked><span>20 min</span></label>
+                  <label><input type="radio" name="length" value="30"><span>30 min</span></label>
+                </div>
+              </fieldset>
+              <details>
+                <summary>Adjust check-in and walking time</summary>
+                <label>Check-in <select id="checkin"><option>5</option><option selected>10</option><option>15</option><option>20</option><option>30</option></select> min</label>
+                <label>Walk to tee + wait <select id="walk"><option>5</option><option selected>10</option><option>15</option><option>20</option><option>30</option></select> min</label>
+              </details>
+            </div>
+            <div id="arrival" role="status">Arrive by <b>8:20 AM</b>40 minutes before a 9:00 AM tee time.</div>
+            <a href="#timeline" id="jump-time">See your warm-up ↓</a>
+          </div>
+        </div>
+      </div>
+      <div class="wrap">
+        <section id="timeline" tabindex="-1" aria-labelledby="schedule-title">
+          <h2 id="schedule-title">20-minute golf warm-up</h2>
+          <p id="gear">Range and putting green · About 18 range balls</p>
+          <div id="steps">
+            <section><strong>8:20 AM</strong><div><h3>Check in</h3><p>Allow 10 minutes to check in, get balls and reach the range.</p></div></section>
+            <section><strong>8:30 AM</strong><div><h3>Loosen up</h3><p>Do 10 shoulder turns, 10 arm circles and 10 practice swings without a ball.</p></div></section>
+            <section><strong>8:32 AM</strong><div><h3>Work through the bag</h3><p>Hit about <span id="balls">15</span> balls. Start with easy wedges, move to a middle iron and finish with driver. Change clubs every few shots.</p></div></section>
+            <section><strong>8:40 AM</strong><div><h3>Rehearse your first tee shot</h3><p>Take the club you’ll use on the first hole. Hit three balls at one target. Go through your full routine each time.</p></div></section>
+            <section hidden><strong></strong><div><h3>Chip from short grass</h3><p>Pick a hole 10 steps away on the chipping green. Hit a few chips and watch how far the ball rolls after it lands.</p></div></section>
+            <section><strong>8:43 AM</strong><div><h3>Check the speed</h3><p>From different distances on the putting green, roll a few balls to the fringe. See how much stroke it takes to reach the edge.</p></div></section>
+            <section><strong>8:47 AM</strong><div><h3>Finish with short putts</h3><p>Try to hole five putts from 3 feet. Leave on time even if you haven’t made all five.</p></div></section>
+            <section><strong>8:50 AM</strong><div><h3>Head to the first tee</h3><p>Allow 10 minutes to get there and be ready for the starter.</p></div></section>
+            <section><strong>9:00 AM</strong><div><h3>Tee time</h3><p>Pick your target and repeat the routine you just practiced.</p></div></section>
+          </div>
+          <p class="print-credit">Practice Tee · <a href="index.html">practicetee.app</a> · Free golf practice planner</p>
+          <button type="button" class="action" id="print-time" hidden>Print or save as PDF</button>
+        </section>
+        <section class="round-note">
+          <h2>How many balls should I hit before a round?</h2>
+          <p>Try about 15 range balls for 10 minutes, 18 for 20 minutes or 23 for 30 minutes. Each count includes the last three shots with your first-tee club. The longer routines leave time for putting or chipping. If the greens are a long walk away, trim the number of shots to make the next start time.</p>
+          <p>Playing somewhere without a range? Start on the putting green. Roll balls to the fringe from different distances, then finish with short putts. For a separate practice day, try the <a href="30-ball-driving-range-routine.html">30-ball driving range routine</a>.</p>
+        </section>
+        <aside id="subscriptions">
+          <div><h2>What cost you shots today?</h2>
+            <p>After your round, choose the shot you want to practice. Subscribe to Practice Tee on iPhone for a weekly plan and personal bests you can try to beat.</p>
+            <small>The calculator is free. US app subscriptions · $39.99/year or $9.99/month</small>
+          </div>
+          <a
+            class="action install"
+            href="https://apps.apple.com/us/app/practice-tee-golf-drills/id6840779401"
+            >Download for iPhone</a
+          >
+        </aside>
+        <section class="routines">
+          <h2>More ways to practice</h2>
+          <a href="index.html#planner"
+            >Build a free practice session <span>30, 45 or 60 minutes</span></a
+          >
+          <a href="weekly-golf-practice-plan.html"
+            >Free weekly golf practice plan <span>Choose your days and print</span></a
+          >
+          <a href="putting-at-home.html"
+            >Putting practice at home <span>Two books and a coin</span></a
+          >
+          <a href="chipping-landing-spot-drill.html"
+            >Chipping distance control <span>Land 6 of 12 in a circle</span></a
+          >
+          <a href="putting-distance-control.html"
+            >Putting distance control <span>12 putts from 10 to 25 feet</span></a
+          >
+          <a href="clock-putting-drill.html"
+            >Round the Clock putting drill <span>15 putts from 3 to 7 feet</span></a
+          >
+        </section>
+      </div>
+    </main>
+    <footer class="wrap">
+      <a href="support.html">Support</a><a href="privacy.html">Privacy</a>
+    </footer>
+  </body>
+</html>
