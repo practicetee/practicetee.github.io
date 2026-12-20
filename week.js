@@ -6,7 +6,7 @@ const drills = {
     '30-ball range routine',
     '30-ball-driving-range-routine.html',
     'Driving range',
-    'Hit 6 easy warm-ups. Choose 3 flags and change targets on every shot. Aim for 5 of 12 greens. Then alternate a shorter swing and a normal drive, aiming for 6 of 12 drives between markers 40 yards apart.',
+    'Hit 6 easy warm-ups. Choose near, middle and far flags and switch targets every shot. Aim for 5 of 12 greens. Without greens, count finishes within 15 yards of the flag. Then alternate a shorter swing and a normal drive, aiming for 6 of 12 drives between markers 40 yards apart.',
     'Greens ___ / 12     Fairways ___ / 12',
   ],
   chip: [
@@ -52,7 +52,7 @@ const controls = days.map((day) => {
   for (const [key, [name]] of Object.entries(drills)) select.add(new Option(name, key))
   select.onchange = () => {
     preset.selectedIndex = plans.length
-    renderWeek()
+    renderWeek(true)
   }
   label.append(select)
   document.querySelector('#days').append(label)
@@ -63,9 +63,13 @@ const saveWeek = document.querySelector('#save-week')
 const copyWeek = document.querySelector('#copy-week')
 const message = document.querySelector('#week-message')
 const custom = new Option('Custom week')
+const maxHashLength = '#week='.length + days.length * Math.max(...Object.keys(drills).map(key => key.length)) + days.length - 1
 custom.disabled = true
 preset.add(custom)
-function renderWeek() {
+function weekHash() {
+  return '#week=' + controls.map((c) => c.value || '-').join(',')
+}
+function renderWeek(edited = false) {
   message.textContent = ''
   schedule.replaceChildren()
   const total = controls.filter((el) => el.value).length
@@ -74,9 +78,15 @@ function renderWeek() {
     : 'Choose a drill on any day'
   paper.hidden = saveWeek.hidden = total === 0
   copyWeek.hidden = !total || !/^https?:$/.test(location.protocol)
-  const hash = '#week=' + controls.map((c) => c.value || '-').join(',')
-  if (location.hash.startsWith('#week=') && location.hash !== hash)
-    history.replaceState(null, '', hash)
+  // Keep the current week when returning from a drill, even after a full reload.
+  // Browsers can restrict history writes. Rendering must still work in that case.
+  if (edited && location.hash !== weekHash()) {
+    try {
+      history.replaceState(history.state, '', weekHash())
+    } catch {
+      message.textContent = 'The address could not be updated. Save your week before leaving.'
+    }
+  }
   for (const [i, field] of controls.entries()) {
     if (!field.value) continue
     const [name, url, place, setup, score] = drills[field.value]
@@ -94,12 +104,13 @@ function renderWeek() {
     schedule.append(row)
   }
 }
-function applyPlan() {
+function applyPlan(edited = false) {
   const plan = plans[preset.selectedIndex]
+  if (!plan) return
   controls.forEach((control, i) => (control.value = plan[i] || ''))
-  renderWeek()
+  renderWeek(edited)
 }
-preset.onchange = applyPlan
+preset.onchange = () => applyPlan(true)
 paper.onclick = () => window.print()
 saveWeek.onclick = () => {
   const text = ['Practice Tee · Weekly golf practice plan']
@@ -116,20 +127,21 @@ saveWeek.onclick = () => {
 }
 copyWeek.onclick = async () => {
   const url = new URL(location.pathname, location.origin)
-  url.hash = 'week=' + controls.map((c) => c.value || '-').join(',')
+  url.hash = weekHash()
   try {
     await navigator.clipboard.writeText(url.href)
-    message.textContent = 'Week link copied.'
+    if (url.hash === weekHash()) message.textContent = 'Week link copied.'
   } catch {
-    message.textContent = url.href
+    if (url.hash === weekHash()) message.textContent = 'Copy this link manually: ' + url.href
   }
 }
 function loadWeek() {
-  const picks = location.hash.slice(6).split(',')
+  const hash = location.hash
+  if (!hash.startsWith('#week=') || hash.length > maxHashLength) return false
+  const picks = hash.slice(6).split(',')
   if (
-    !location.hash.startsWith('#week=') ||
     picks.length !== 7 ||
-    !picks.every((v) => v === '-' || Object.hasOwn(drills, v))
+    !picks.every((v) => v === '-' || Object.prototype.hasOwnProperty.call(drills, v))
   )
     return false
   controls.forEach((el, i) => (el.value = picks[i] === '-' ? '' : picks[i]))
@@ -140,5 +152,11 @@ function loadWeek() {
 }
 if (!loadWeek()) applyPlan()
 window.addEventListener('hashchange', loadWeek)
-window.addEventListener('pageshow', renderWeek)
+document.querySelector('a[href="#schedule"]').addEventListener('click', event => {
+  if (location.hash !== weekHash() || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+  event.preventDefault()
+  preset.focus({ preventScroll: true })
+  document.querySelector('#schedule').scrollIntoView()
+})
+window.addEventListener('pageshow', () => renderWeek())
 document.querySelector('.tally').hidden = false

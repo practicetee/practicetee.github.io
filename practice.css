@@ -140,6 +140,12 @@ select {
   background: var(--green);
   color: var(--panel);
 }
+@media (forced-colors: active) {
+  .times input:checked + span {
+    border: 3px solid Highlight;
+    text-decoration: underline;
+  }
+}
 :focus-visible,
 .times input:focus-visible + span {
   outline: 3px solid var(--green);

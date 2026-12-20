@@ -106,8 +106,8 @@ function build(minutes, selected, focus) {
 }
 
 const scores = []
+let renderedPlan
 function render() {
-  scores.length = 0
   const selected = Array.from(form.querySelectorAll(':checked[name=area]'), (el) => el.value)
   const previous = select.value
   if (select.dataset.areas !== selected.join()) {
@@ -121,6 +121,11 @@ function render() {
   }
   const minutes = Number(form.elements.minutes.value)
   const plan = build(minutes, selected, select.value)
+  // Balanced and focused choices can produce exactly the same session.
+  const signature = JSON.stringify(plan)
+  if (renderedPlan === signature) return
+  renderedPlan = signature
+  scores.length = 0
   document.querySelector('#title').textContent = minutes + '-minute golf practice plan'
   document.querySelector('#summary').textContent = plan
     .map((stop) => stop.duration + ' min ' + areas[stop.area].label)
@@ -144,11 +149,13 @@ function render() {
 }
 
 form.onchange = (event) => {
-  const empty = !form.querySelector('[name=area]:checked')
-  if (empty) event.target.checked = true
-  document.querySelector('#notice').textContent = empty
-    ? 'Choose another area before removing this one.'
-    : ''
+  const notice = document.querySelector('#notice')
+  if (!form.querySelector('[name=area]:checked')) {
+    event.target.checked = true
+    notice.textContent = 'Choose another area before removing this one.'
+    return
+  }
+  notice.textContent = ''
   render()
 }
 render()
@@ -156,7 +163,7 @@ form.hidden = document.querySelector('#tools').hidden = false
 document.querySelector('#print').onclick = () => window.print()
 
 // Save a portable copy without a login, network request or clipboard access.
-document.querySelector('#save').onclick = () => {
+function savePlan() {
   const lines = [
     'Practice Tee',
     ...Array.from(document.querySelectorAll('#plan > h2, #plan > p'), (el) => el.textContent),
@@ -164,12 +171,18 @@ document.querySelector('#save').onclick = () => {
   Array.from(list.children).forEach((row, i) => {
     const [title, ...details] = row.children
     lines.push('', i + 1 + '. ' + title.textContent, ...details.map((el) => el.textContent))
-    if (scores[i] != null) lines.push('Score ' + scores[i] + ' of ' + row.dataset.shots)
+    if (scores.length || session.open)
+      lines.push(scores[i] == null ? 'Unscored' : 'Score ' + scores[i] + ' of ' + row.dataset.shots)
   })
-  const file = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' })
+  saveText('practice-tee-' + form.elements.minutes.value + '-min.txt', lines.join('\n'))
+}
+document.querySelector('#save').onclick = savePlan
+
+function saveText(filename, text) {
+  const file = new Blob([text], { type: 'text/plain;charset=utf-8' })
   const link = document.createElement('a')
   link.href = URL.createObjectURL(file)
-  link.download = 'practice-tee-' + form.elements.minutes.value + '-min.txt'
+  link.download = filename
   link.click()
   setTimeout(() => URL.revokeObjectURL(link.href), 30000)
 }
@@ -206,6 +219,7 @@ function movePreview(delta) {
   return target
 }
 strip.addEventListener('keydown', (event) => {
+  if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
   if (!['ArrowRight', 'ArrowLeft'].includes(event.key)) return
   event.preventDefault()
   movePreview(event.key === 'ArrowRight' ? 1 : -1).focus({ preventScroll: true })
@@ -267,6 +281,7 @@ function showStep(index) {
   const row = rows[index]
   const heading = document.createElement('h2')
   heading.id = 'current'
+  heading.setAttribute('aria-describedby', 'position')
   heading.tabIndex = -1
   step.replaceChildren(heading)
   document.querySelector('#position').textContent = row
@@ -279,7 +294,7 @@ function showStep(index) {
     for (const el of row.querySelectorAll('p,strong')) step.append(el.cloneNode(true))
     const label = document.createElement('label')
     label.htmlFor = 'score'
-    label.textContent = challenge ? 'How many shots hit the green?' : 'How many counted? (optional)'
+    label.textContent = challenge ? 'How many shots finished on target?' : 'How many counted? (optional)'
     const score = document.createElement('select')
     score.id = label.htmlFor
     score.add(new Option('Skip score', ''))
@@ -380,29 +395,35 @@ function showRecap(heading, rows, results) {
   }
   const proof = document.createElement('div')
   proof.className = 'proof'
-  proof.innerHTML =
-    '<strong>What will you beat next week?</strong><p>Subscribe on iPhone for a weekly plan and a personal best to beat on each test.</p><div class="sample"><img src="screenshots/raw/04-know-where-you-stand.png" alt="Example app result showing a best of 4 out of 10 for the Approach Test"></div><small>App example · Web scores don’t transfer.</small>'
+  const prompt = document.createElement('strong')
+  prompt.textContent = 'What will you beat next week?'
   if (challenge && !skipped)
-    proof.querySelector('strong').textContent =
+    prompt.textContent =
       value === 12 ? 'Can you do it again?' : 'Can you beat ' + value + ' next time?'
+  const pitch = document.createElement('p')
+  pitch.textContent =
+    'Subscribe on iPhone for a weekly plan and a personal best to beat on each test.'
+  const sample = document.createElement('div')
+  sample.className = 'sample'
+  const preview = document.createElement('img')
+  preview.src = 'screenshots/web/04-know-where-you-stand.webp'
+  preview.alt = 'Example app result showing a best of 4 out of 10 for the Approach Test'
+  sample.append(preview)
+  const note = document.createElement('small')
+  note.textContent = 'App example · Web scores don’t transfer.'
+  proof.append(prompt, pitch, sample, note)
   const save = document.createElement('button')
   save.textContent = challenge ? 'Save this drill' : 'Save plan and scores'
-  save.onclick = () => {
-    if (!challenge) return document.querySelector('#save').click()
-    const file = new Blob(
-      [
-        'Practice Tee · Three Flags\n',
-        ...Array.from(quickDrill.querySelectorAll('p,strong'), (e) => e.textContent + '\n'),
-        skipped ? 'Unscored' : 'Score ' + value + ' of 12',
-      ],
-      { type: 'text/plain;charset=utf-8' },
-    )
-    const link = document.createElement('a')
-    link.download = 'three-flags.txt'
-    link.href = URL.createObjectURL(file)
-    link.click()
-    setTimeout(() => URL.revokeObjectURL(link.href), 30000)
-  }
+  save.onclick = challenge
+    ? () => {
+        const lines = [
+          'Practice Tee · Three Flags · 10 min',
+          ...Array.from(quickDrill.querySelectorAll('p,strong'), (e) => e.textContent),
+          skipped ? 'Unscored' : 'Score ' + value + ' of 12',
+        ]
+        saveText('three-flags.txt', lines.join('\n'))
+      }
+    : savePlan
   step.append(card, proof, download, save)
   next.textContent = 'Done'
   back.textContent = 'Edit score'

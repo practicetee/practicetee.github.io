@@ -12,7 +12,7 @@ main.sheet {
 .sheet-intro .wrap {
   display: grid;
   align-items: center;
-  grid-template-columns: 1.25fr 1fr;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
   gap: 5%;
   padding-block: clamp(2rem, 5vw, 4.5rem);
 }
@@ -46,7 +46,7 @@ main.sheet {
 }
 .playbook {
   display: grid;
-  grid-template-columns: 1.4fr 1fr;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
   gap: 6%;
   align-items: start;
   padding-block: clamp(2rem, 5vw, 4rem);
@@ -186,6 +186,9 @@ main.sheet {
     appearance: none;
     border: none;
   }
+  .tally {
+    break-inside: avoid;
+  }
 }
 .week-art {
   transform: rotate(-4deg);
@@ -223,7 +226,7 @@ main.sheet {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
 }
 #schedule select {
-  width: min(100%, 12rem);
+  width: min(100%, 14rem);
 }
 #schedule .tally p,
 #schedule small {

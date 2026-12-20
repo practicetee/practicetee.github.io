@@ -28,7 +28,7 @@ function update() {
         : sum === 20
           ? 'Clean sweep. Try to match it.'
           : 'Try for ' + (sum + 1) + ' clean strokes next time.'
-    result.textContent = sum + ' clean strokes out of ' + total + '. ' + note
+    result.textContent = sum + (sum === 1 ? ' clean stroke' : ' clean strokes') + ' out of ' + total + '. ' + note
   } else if (game === 'range' || game === 'circle')
     result.textContent = played
       .map((field) =>

@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Practice Tee: Golf Drills | Free Golf Practice Planner & iPhone App</title>
 <meta name="description" content="Plan your week, follow golf drills and track scores with Practice Tee for iPhone. Try the free golf practice plan generator for the range and greens.">
@@ -22,6 +24,7 @@
 </head>
 <body id="top">
 
+<a class="skip-planner" href="#planner">Skip to the free practice planner</a>
 <header>
   <nav class="wrap" aria-label="Main">
     <a class="brand" href="#top"><img src="tee-icon.png" width="36" height="36" alt="">Practice Tee</a>
@@ -34,9 +37,9 @@
   </nav>
 </header>
 <div class="hero">
-  <section class="spread">
+  <section class="spread" aria-labelledby="intro-title">
     <div class="lead">
-      <h1>Give every<br><em>ball a job.</em></h1>
+      <h1 id="intro-title">Give every<br><em>ball a job.</em></h1>
       <p class="promise">Did that bucket make you better? Get a golf practice plan built around your miss and a score to beat next time.</p>
       <div class="offer">
         <a class="scan" href="https://apps.apple.com/us/app/practice-tee-golf-drills/id6840779401">
@@ -57,10 +60,10 @@
         <p hidden>See which days you practiced and what you worked on. This example covers 14 visits.</p>
       </div>
       <div class="phone">
-        <img fetchpriority="high" src="screenshots/raw/01-plan-for-every-visit.png" alt="60-minute practice session covering approach shots, chipping and putting">
-        <img hidden loading="lazy" src="screenshots/raw/02-one-screen-one-score.png" alt="Trouble Side drill with one score for 12 drives">
-        <img hidden loading="lazy" src="screenshots/raw/04-know-where-you-stand.png" alt="Session summary showing a personal best of four of ten on the Approach Test">
-        <img hidden loading="lazy" src="screenshots/raw/05-see-the-work-add-up.png" alt="Progress calendar showing 14 sessions, 221 balls and 4 hours"></div>
+        <img fetchpriority="high" src="screenshots/web/01-plan-for-every-visit.webp" alt="60-minute practice session covering approach shots, chipping and putting">
+        <img hidden loading="lazy" src="screenshots/web/02-one-screen-one-score.webp" alt="Trouble Side drill with one score for 12 drives">
+        <img hidden loading="lazy" src="screenshots/web/04-know-where-you-stand.webp" alt="Session summary showing a personal best of four of ten on the Approach Test">
+        <img hidden loading="lazy" src="screenshots/web/05-see-the-work-add-up.webp" alt="Progress calendar showing 14 sessions, 221 balls and 4 hours"></div>
     </div>
   </section>
   <section class="value wrap" aria-labelledby="week">
@@ -71,19 +74,19 @@
       <a href="#planner" class="link">Plan a free session</a> <a class="link week-link" href="weekly-golf-practice-plan.html">Build a week</a>
     </div>
   </section>
-  <section class="challenge" id="challenge" hidden>
+  <section class="challenge" id="challenge" aria-labelledby="challenge-title" hidden>
     <div class="field" role="img" aria-label="A golfer at the practice range in afternoon light"></div>
     <div class="game">
-      <h2>Hit 5 greens<br>in 12 shots.</h2>
+      <h2 id="challenge-title">Hit 5 greens<br>in 12 shots.</h2>
       <p>Try Three Flags on the driving range. Change targets after every ball and count how many shots finish on the green.</p>
       <div class="balls" aria-hidden="true"></div>
       <button id="play">Play the free 10-minute drill</button>
     </div>
   </section>
 </div>
-<main class="wrap" id="planner">
+<main class="wrap" id="planner" tabindex="-1" aria-labelledby="planner-heading">
   <div class="intro">
-    <h2>Free golf practice planner</h2>
+    <h2 id="planner-heading">Free golf practice planner</h2>
     <p>Choose 30, 45 or 60 minutes. Play here or save a copy for the course. Your scores clear when you change the plan or reload.</p>
   </div>
   <form hidden id="builder" tabindex="-1">
