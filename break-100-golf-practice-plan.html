@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Break 100 in Golf | Free Weekly Practice Plan | Practice Tee</title>
+    <meta
+      name="description"
+      content="Choose your usual score, biggest miss, practice days and facilities. Get a printable golf practice plan for breaking 100 with a score to beat each visit."
+    />
+    <link
+      rel="canonical"
+      href="https://practicetee.app/break-100-golf-practice-plan.html"
+    />
+    <meta
+      property="og:title"
+      content="Break 100 in Golf | Free Weekly Practice Plan"
+    />
+    <meta
+      property="og:description"
+      content="Choose your usual score, biggest miss, practice days and facilities. Get a printable golf practice plan for breaking 100 with a score to beat each visit."
+    />
+    <meta property="og:type" content="article" />
+    <meta
+      property="og:url"
+      content="https://practicetee.app/break-100-golf-practice-plan.html"
+    />
+    <meta property="og:image" content="https://practicetee.app/field.jpg" />
+    <link rel="icon" href="tee-icon.png" />
+    <link
+      rel="preload"
+      href="poster.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="preload" href="sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="practice.css" />
+    <link rel="stylesheet" href="product.css" />
+    <link rel="stylesheet" href="routine.css" />
+    <link rel="stylesheet" href="field-plan.css" />
+    <script defer src="field-plan.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav class="wrap" aria-label="Main">
+        <a class="brand" href="index.html"
+          ><img src="tee-icon.png" width="36" height="36" alt="" />Practice
+          Tee</a
+        >
+        <a class="shortcut" href="weekly-golf-practice-plan.html"
+          >Weekly plan</a
+        >
+        <a class="shortcut" href="index.html#planner">Free planner</a>
+        <a
+          class="download"
+          href="https://apps.apple.com/app/apple-store/id6840779401?pt=129684059&amp;ct=PracticeTeeWebPlans&amp;mt=8"
+        >
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" />
+          </svg>
+          <span>Download<span class="long"> for iPhone</span></span>
+        </a>
+      </nav>
+    </header>
+    <main class="sheet">
+      <div class="sheet-intro">
+        <div class="wrap">
+          <div>
+            <span class="kicker">Free printable week planner</span>
+            <h1>Break 100 <em>in golf</em></h1>
+            <p>
+              Where did the extra shots go last round? Pick one miss and build a
+              week around it.
+            </p>
+            <div class="scoreline" aria-label="One way to shoot 99 on a par 72">
+              <span>Par <b>72</b></span
+              ><span>9 bogeys <b>+9</b></span
+              ><span>9 doubles <b>+18</b></span
+              ><span>Total <b>99</b></span>
+            </div>
+          </div>
+          <div id="builder" hidden>
+            <label
+              >Usual 18-hole score<select id="level">
+                <option>110 or more</option>
+                <option selected>100–109</option>
+                <option>Under 100</option>
+                <option>Still finding out</option>
+              </select></label
+            >
+            <label
+              >Most costly miss<select id="miss">
+                <option value="tee">Lost drives</option>
+                <option value="iron">Missed greens</option>
+                <option value="chip">Extra chips</option>
+                <option value="putt">Three-putts</option>
+              </select></label
+            >
+            <label
+              >Practice days this week<select id="days">
+                <option>1</option>
+                <option selected>2</option>
+                <option>3</option>
+                <option>4</option>
+              </select></label
+            >
+            <fieldset>
+              <legend>Where can you practice?</legend>
+              <div class="venues">
+                <label
+                  ><input type="checkbox" value="range" checked />Range</label
+                ><label
+                  ><input type="checkbox" value="green" checked />Putting
+                  green</label
+                ><label
+                  ><input type="checkbox" value="chip" />Chipping area</label
+                ><label><input type="checkbox" value="home" />Home</label>
+              </div>
+            </fieldset>
+            <p role="alert" id="warning"></p>
+            <button id="make" class="action">Build my week</button>
+          </div>
+        </div>
+      </div>
+      <div class="wrap">
+        <noscript
+          >Here’s a ready-to-print example. Turn on JavaScript to customize
+          it.</noscript
+        >
+        <div class="field-grid">
+          <section id="ticket" tabindex="-1" aria-label="Practice card">
+            <h2>Two days to work on lost drives</h2>
+            <p>
+              Start each visit with easy swings or putts until you feel loose.
+            </p>
+            <section>
+              <h3>Day 1 · Fairway Finder</h3>
+              <p>
+                Pick markers 40 yards apart at driving distance. Grip down an
+                inch for a three-quarter swing, then hit a normal drive. Repeat
+                six pairs. Count drives between the markers. ___ / 12
+              </p>
+            </section>
+            <section>
+              <h3>Day 2 · Just Past</h3>
+              <p>
+                Mark a spot 18 inches past the hole. Putt from 10, 15, 20 and 25
+                feet three times in mixed order. Count makes and balls that stop
+                between the hole and marker. ___ / 12
+              </p>
+            </section>
+          </section>
+          <div class="notes">
+            <div id="actions" hidden>
+              <button class="action" id="keep">Save card</button
+              ><button id="paper">Print or save PDF</button
+              ><small
+                >Save before leaving. Scores stay on this page and don’t
+                transfer to the app.</small
+              >
+            </div>
+            <aside id="subscriptions">
+              <div>
+                <h2>Beat your best next week</h2>
+                <p>
+                  Subscribe to Practice Tee on iPhone to build a weekly plan,
+                  follow each drill and keep your scores in the app. Web scores
+                  stay separate.
+                </p>
+                <small
+                  >The web planner is free. US app subscriptions · $39.99/year
+                  or $9.99/month</small
+                >
+              </div>
+              <a
+                class="action install"
+                href="https://apps.apple.com/app/apple-store/id6840779401?pt=129684059&amp;ct=PracticeTeeWebPlans&amp;mt=8"
+                >Download for iPhone</a
+              >
+            </aside>
+            <h2>What does 99 look like?</h2>
+            <p>
+              On a par 72, nine bogeys and nine double bogeys add up to 99. A
+              double on the first hole still fits. If a risky shot could turn a
+              double into a triple, pick a landing spot that leaves you a clear
+              next shot.
+            </p>
+            <p>
+              After your round, tally lost drives, missed greens, extra chips
+              and three-putts. Pick one recurring miss for your next practice
+              week. A drill score measures that task alone and can’t predict
+              your next round.
+            </p>
+          </div>
+        </div>
+
+        <section class="routines">
+          <h2>More ways to practice</h2>
+          <a href="driving-range-bucket-planner.html"
+            >Driving range bucket planner
+            <span>Split 15 to 120 balls into drills</span></a
+          ><a href="first-time-driving-range.html"
+            >First time at the range? <span>Try 15 balls with one club</span></a
+          ><a href="30-ball-driving-range-routine.html"
+            >30-ball routine <span>Score your approaches and drives</span></a
+          >
+          <a href="golf-warm-up-before-a-round.html"
+            >Pre-round golf warm-up
+            <span>Calculate when to arrive for your tee time</span></a
+          >
+          <a href="index.html#planner"
+            >Build a free practice session <span>30, 45 or 60 minutes</span></a
+          >
+          <a href="weekly-golf-practice-plan.html"
+            >Free weekly golf practice plan
+            <span>Choose your days and print</span></a
+          >
+          <a href="putting-at-home.html"
+            >Putting practice at home <span>Two books and a coin</span></a
+          >
+          <a href="chipping-landing-spot-drill.html"
+            >Chipping distance control <span>Land 6 of 12 in a circle</span></a
+          >
+          <a href="putting-distance-control.html"
+            >Putting distance control
+            <span>12 putts from 10 to 25 feet</span></a
+          >
+          <a href="clock-putting-drill.html"
+            >Round the Clock putting drill
+            <span>15 putts from 3 to 7 feet</span></a
+          >
+        </section>
+      </div>
+    </main>
+    <footer class="wrap">
+      <a href="support.html">Support</a><a href="privacy.html">Privacy</a>
+    </footer>
+  </body>
+</html>

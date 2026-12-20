@@ -1,0 +1,346 @@
+.sheet .sheet-intro .wrap {
+  padding-block: clamp(1.7rem, 4vw, 3.6rem);
+}
+.sheet h1 {
+  margin-top: 0.7rem;
+  max-width: 10ch;
+}
+.sheet h1 em {
+  display: block;
+}
+.kicker,
+.mark {
+  font:
+    700 0.8rem/1.4 DM,
+    sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+#builder {
+  background: transparent;
+  min-width: 0;
+  padding: 0;
+  border: none;
+  position: static;
+  margin: 0;
+}
+#builder > label {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  font-weight: 600;
+  margin-bottom: 0.7rem;
+}
+#builder > label:has([type='checkbox']) {
+  justify-content: start;
+}
+#builder select,
+#balls,
+#ticket select {
+  color-scheme: light;
+  color: var(--pine);
+  background: var(--cream);
+  border: 1px solid #789485;
+  border-radius: 0.45rem;
+  margin: 0;
+  max-width: 100%;
+  font:
+    600 1rem DM,
+    sans-serif;
+  padding: 0.55rem;
+  min-height: 48px;
+  min-width: 0;
+  width: 100%;
+}
+#balls {
+  font-size: 1.55rem;
+  font-weight: 750;
+}
+#builder fieldset {
+  margin: 1rem 0;
+  padding: 0;
+  border: 0;
+}
+#builder legend {
+  margin: 0;
+  font:
+    600 1rem DM,
+    sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
+  color: inherit;
+}
+.venues,
+.sizes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(9rem, 100%), 1fr));
+  gap: 0.25rem;
+}
+.venues label {
+  gap: 0.45rem;
+}
+.venues input {
+  flex: none;
+}
+.sizes {
+  grid-template-columns: repeat(4, 1fr);
+  margin-bottom: 1.25rem;
+}
+.sizes button {
+  color: var(--cream);
+  border: 1px solid #7b988c;
+  min-height: 44px;
+  border-radius: 0.4rem;
+  text-decoration: none;
+}
+.sizes button:hover {
+  color: var(--pine);
+  background: var(--cream);
+}
+#make,
+#keep {
+  background: var(--lime);
+  color: var(--pine);
+  width: 100%;
+  min-height: 52px;
+  font-weight: 750;
+}
+#make:focus-visible {
+  outline-offset: 4px;
+}
+#warning:not(:empty) {
+  margin-block: 0.6rem;
+  color: var(--lime);
+}
+.field-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: 5%;
+  align-items: start;
+  margin-block: clamp(1.6rem, 4vw, 3.6rem);
+}
+#ticket {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-top: 0.5rem solid var(--green);
+  padding: clamp(1rem, 3vw, 2rem);
+  scroll-margin-top: 1rem;
+  outline-offset: 4px;
+}
+#ticket h2 {
+  font:
+    700 clamp(2rem, 5vw, 3.8rem) / 1 Poster,
+    sans-serif;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  margin: 0.4rem 0;
+}
+#ticket section {
+  border-top: 1px dashed var(--quiet);
+  margin-top: 1.25rem;
+  padding-top: 1.15rem;
+}
+#ticket h3 {
+  display: block;
+  font-size: 1.4rem;
+  margin: 0.25rem 0;
+  letter-spacing: -0.03em;
+}
+#ticket p,
+.notes p {
+  margin-top: 0.65rem;
+  text-wrap: pretty;
+}
+#ticket .mark {
+  color: var(--green);
+}
+#ticket label {
+  margin-top: 0.8rem;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  font-weight: 650;
+}
+#ticket select {
+  width: 9rem;
+}
+#ticket output {
+  display: block;
+  font-weight: 600;
+  color: var(--green);
+  margin-top: 0.45rem;
+}
+#recap {
+  padding-top: 1rem;
+  font-weight: 600;
+}
+#actions {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+#actions small {
+  display: block;
+  color: var(--quiet);
+}
+#actions button {
+  min-height: 48px;
+}
+#actions #keep {
+  background: var(--ink);
+  color: var(--paper);
+}
+.signature {
+  display: none;
+}
+@media (max-width: 850px) {
+  .field-grid {
+    grid-template-columns: 100%;
+    gap: 1.5rem;
+  }
+  .sheet h1 {
+    max-width: none;
+  }
+  .sheet h1 em {
+    display: inline;
+  }
+  #builder > label {
+    gap: 0.4rem;
+  }
+  #builder {
+    max-width: 34rem;
+  }
+}
+@media print {
+  @page {
+    margin: 0.55in;
+  }
+  header,
+  .sheet-intro,
+  .notes,
+  aside,
+  footer,
+  noscript,
+  #ticket select,
+  #recap {
+    display: none;
+  }
+  .field-grid,
+  #ticket,
+  #ticket label,
+  .signature {
+    display: block;
+    border: 0;
+    margin: 0;
+    padding: 0;
+    min-height: 0;
+    color: black;
+  }
+  #ticket h2 {
+    font: 700 19pt system-ui;
+  }
+  #ticket h3 {
+    font-size: 13pt;
+  }
+  #ticket section {
+    break-inside: avoid;
+    margin-top: 9pt;
+    padding-top: 8pt;
+  }
+  #ticket p,
+  #ticket output,
+  #ticket label {
+    font: 10pt/1.35 system-ui;
+    margin-top: 4pt;
+  }
+  #ticket label,
+  #ticket output {
+    display: inline-block;
+    margin-right: 1em;
+  }
+  .signature {
+    margin-top: 10pt;
+  }
+}
+.notes aside {
+  align-items: stretch;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+.scoreline {
+  margin-top: 1.6rem;
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  border-block: 1px solid #7a9987;
+  padding-block: 0.7rem;
+  font-size: 0.85rem;
+}
+.scoreline span {
+  padding-inline: clamp(0.4rem, 1.4vw, 1.4rem);
+  border-right: 1px solid #7a9987;
+}
+.scoreline span:first-child {
+  padding-left: 0;
+}
+.scoreline span:last-child {
+  border: 0;
+  padding-right: 0;
+  color: var(--lime);
+}
+.scoreline b {
+  display: block;
+  font:
+    700 2rem Poster,
+    sans-serif;
+}
+@media (max-width: 850px) {
+  .scoreline {
+    display: none;
+  }
+}
+@media screen {
+  .ball-strip {
+    margin: 1rem 0;
+    display: grid;
+    grid-template-columns: repeat(15, 1fr);
+    gap: 0.35rem;
+  }
+  .ball-strip i,
+  .mark:before {
+    aspect-ratio: 1;
+    border-radius: 100%;
+    width: 100%;
+    max-width: 1.15rem;
+    background: var(--dot);
+    border: 1px solid var(--quiet);
+  }
+  .ball-strip i {
+    justify-self: center;
+  }
+  .mark:is(.strike, .tee, .iron, .warm):before {
+    display: inline-block;
+    content: '';
+    width: 0.82rem;
+    vertical-align: -0.08rem;
+    margin-right: 0.55rem;
+  }
+  .warm {
+    --dot: var(--paper);
+  }
+  .strike {
+    --dot: #daff79;
+  }
+  .iron {
+    --dot: #57bc90;
+  }
+  .tee {
+    --dot: #13392e;
+  }
+}
+/* Reserve the planner while its deferred script loads. */
+@media screen and (scripting: enabled) {
+  #builder[hidden] {
+    display: block;
+    visibility: hidden;
+  }
+}

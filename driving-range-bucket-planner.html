@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>
+      Driving Range Bucket Planner | Free Golf Routine | Practice Tee
+    </title>
+    <meta
+      name="description"
+      content="Plan a 30, 50, 75 or 100-ball range session or enter any count from 15 to 120. Get exact ball numbers, drill instructions and a printable scorecard."
+    />
+    <link
+      rel="canonical"
+      href="https://practicetee.app/driving-range-bucket-planner.html"
+    />
+    <meta
+      property="og:title"
+      content="Driving Range Bucket Planner | Free Golf Routine"
+    />
+    <meta
+      property="og:description"
+      content="Plan a 30, 50, 75 or 100-ball range session or enter any count from 15 to 120. Get exact ball numbers, drill instructions and a printable scorecard."
+    />
+    <meta property="og:type" content="article" />
+    <meta
+      property="og:url"
+      content="https://practicetee.app/driving-range-bucket-planner.html"
+    />
+    <meta property="og:image" content="https://practicetee.app/field.jpg" />
+    <link rel="icon" href="tee-icon.png" />
+    <link
+      rel="preload"
+      href="poster.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="preload" href="sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="practice.css" />
+    <link rel="stylesheet" href="product.css" />
+    <link rel="stylesheet" href="routine.css" />
+    <link rel="stylesheet" href="field-plan.css" />
+    <script defer src="field-plan.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav class="wrap" aria-label="Main">
+        <a class="brand" href="index.html"
+          ><img src="tee-icon.png" width="36" height="36" alt="" />Practice
+          Tee</a
+        >
+        <a class="shortcut" href="weekly-golf-practice-plan.html"
+          >Weekly plan</a
+        >
+        <a class="shortcut" href="index.html#planner">Free planner</a>
+        <a
+          class="download"
+          href="https://apps.apple.com/app/apple-store/id6840779401?pt=129684059&amp;ct=PracticeTeeWebPlans&amp;mt=8"
+        >
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" />
+          </svg>
+          <span>Download<span class="long"> for iPhone</span></span>
+        </a>
+      </nav>
+    </header>
+    <main class="sheet">
+      <div class="sheet-intro">
+        <div class="wrap">
+          <div>
+            <span class="kicker">Free printable range planner</span>
+            <h1>Your driving <em>range routine</em></h1>
+            <p>
+              Standing over a half-full bucket? Count what’s left. Get a target
+              for every ball and a score you can try to beat.
+            </p>
+          </div>
+          <div id="builder" hidden>
+            <label
+              >Balls left · 15 to 120<input
+                id="balls"
+                type="number"
+                min="15"
+                max="120"
+                step="1"
+                inputmode="numeric"
+                value="50"
+                required
+            /></label>
+            <div class="sizes">
+              <button type="button">30</button><button type="button">50</button
+              ><button type="button">75</button
+              ><button type="button">100</button>
+            </div>
+            <label
+              >Shot to work on<select id="shot">
+                <option value="mix">Irons and drives</option>
+                <option value="iron">Irons only</option>
+                <option value="tee">More tee shots</option>
+              </select></label
+            >
+            <label
+              ><input id="loose" type="checkbox" />I’ve already warmed up</label
+            >
+            <p role="alert" id="warning"></p>
+            <button id="make" class="action">Split my bucket</button>
+          </div>
+        </div>
+      </div>
+      <div class="wrap">
+        <noscript
+          >Here’s a ready-to-print example. Turn on JavaScript to customize
+          it.</noscript
+        >
+        <div class="field-grid">
+          <section id="ticket" tabindex="-1" aria-label="Practice card">
+            <h2>50-ball driving range routine</h2>
+            <p>
+              Start with 10 easy wedges. Hit 12 short irons, 14 approaches and
+              14 drives.
+            </p>
+            <section>
+              <h3>11–22 · Hip to Hip</h3>
+              <p>
+                With an 8-iron, swing your hands from hip height to hip height.
+                Hold the finish for one second. Count crisp, soft strikes. ___ /
+                12
+              </p>
+            </section>
+            <section>
+              <h3>23–36 · Three Flags</h3>
+              <p>
+                Alternate near, middle and far flags. Count shots on the green
+                or within 15 yards of a flag if there’s no green. ___ / 14
+              </p>
+            </section>
+            <section>
+              <h3>37–50 · Fairway Finder</h3>
+              <p>
+                Pick markers 40 yards apart at driving distance. Alternate a
+                three-quarter drive gripping down an inch and a normal drive.
+                Count shots between the markers. ___ / 14
+              </p>
+            </section>
+          </section>
+          <div class="notes">
+            <div id="actions" hidden>
+              <button class="action" id="keep">Save card</button
+              ><button id="paper">Print or save PDF</button
+              ><small
+                >Save before leaving. Scores stay on this page and don’t
+                transfer to the app.</small
+              >
+            </div>
+            <aside id="subscriptions">
+              <div>
+                <h2>Take it to the range</h2>
+                <p>
+                  Subscribe to Practice Tee on iPhone to build a weekly plan,
+                  follow each drill and keep your scores in the app. Web scores
+                  stay separate.
+                </p>
+                <small
+                  >The web planner is free. US app subscriptions · $39.99/year
+                  or $9.99/month</small
+                >
+              </div>
+              <a
+                class="action install"
+                href="https://apps.apple.com/app/apple-store/id6840779401?pt=129684059&amp;ct=PracticeTeeWebPlans&amp;mt=8"
+                >Download for iPhone</a
+              >
+            </aside>
+            <h2>How should I split a bucket?</h2>
+            <p>
+              For 50 balls, start with 10 easy wedges, then use 12 short swings
+              to find the middle of the clubface. Switch targets for 14
+              approaches and finish with seven pairs of drives. Choose irons
+              only at a range that limits club use.
+            </p>
+            <p>
+              For a larger bucket, pause every dozen shots. You can stop early.
+              Leave an unfinished set unscored and enter the remaining ball
+              count when you’re ready for a new plan.
+            </p>
+          </div>
+        </div>
+
+        <section class="routines">
+          <h2>More ways to practice</h2>
+          <a href="break-100-golf-practice-plan.html"
+            >Break 100 practice plan
+            <span>Build a week around the shots you lose</span></a
+          ><a href="first-time-driving-range.html"
+            >First time at the range? <span>Try 15 balls with one club</span></a
+          ><a href="30-ball-driving-range-routine.html"
+            >30-ball routine <span>Score your approaches and drives</span></a
+          >
+          <a href="golf-warm-up-before-a-round.html"
+            >Pre-round golf warm-up
+            <span>Calculate when to arrive for your tee time</span></a
+          >
+          <a href="index.html#planner"
+            >Build a free practice session <span>30, 45 or 60 minutes</span></a
+          >
+          <a href="weekly-golf-practice-plan.html"
+            >Free weekly golf practice plan
+            <span>Choose your days and print</span></a
+          >
+          <a href="putting-at-home.html"
+            >Putting practice at home <span>Two books and a coin</span></a
+          >
+          <a href="chipping-landing-spot-drill.html"
+            >Chipping distance control <span>Land 6 of 12 in a circle</span></a
+          >
+          <a href="putting-distance-control.html"
+            >Putting distance control
+            <span>12 putts from 10 to 25 feet</span></a
+          >
+          <a href="clock-putting-drill.html"
+            >Round the Clock putting drill
+            <span>15 putts from 3 to 7 feet</span></a
+          >
+        </section>
+      </div>
+    </main>
+    <footer class="wrap">
+      <a href="support.html">Support</a><a href="privacy.html">Privacy</a>
+    </footer>
+  </body>
+</html>
