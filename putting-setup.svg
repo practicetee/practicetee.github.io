@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 284" fill="#faf8ef" font-family="Helvetica,Arial,sans-serif" font-weight="bold" font-size="17">
+  <defs>
+    <path id="green" d="M24 159C36 110 1 39 62 21C150 -2 152 73 298 53C443 34 453 224 305 218C172 210 134 285 62 259Q6 239 24 159Z"/>
+    <g id="line">
+      <path d="M0 0H154" stroke="#faf8ef" stroke-dasharray="3 4"/>
+      <circle cx="66" r="6"/><circle cx="88" r="6"/><circle cx="110" r="6"/><circle cx="132" r="6"/><circle cx="154" r="6"/>
+    </g>
+  </defs>
+  <g transform="translate(180 138)">
+    <g fill="none" stroke="#57886f" stroke-width=".8">
+      <use href="#green" transform="scale(1.08) translate(-180 -138)"/>
+      <use href="#green" transform="scale(1.16) translate(-180 -138)"/>
+    </g>
+    <use href="#green" x="-180" y="-138" fill="#23674c"/>
+    <use href="#green" transform="scale(.83) translate(-180 -138)" fill="#317858"/>
+    <use href="#line" transform="rotate(-142)"/><use href="#line" transform="rotate(140)"/>
+    <use href="#line" fill="#e6f8a5"/>
+    <circle r="11" fill="#09291e" stroke="#faf8ef" stroke-width="3"/>
+    <g text-anchor="middle"><text x="66" y="-18">3</text><text x="88" y="-18">4</text><text x="110" y="-18">5</text><text x="132" y="-18">6</text><text x="154" y="-18">7</text></g>
+    <text x="171" y="-18">ft</text>
+  </g>
+</svg>

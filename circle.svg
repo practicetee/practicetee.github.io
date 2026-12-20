@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 284" fill="#faf8ef" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="bold">
+ <path fill="#205b40" d="M12 188Q8 131 133 117C234 109 224 1 355 26S447 274 292 255Q19 282 12 188"/>
+ <path fill="#377c53" d="M158 181C168 134 243 126 264 81S382 18 403 99S391 247 273 236Q140 237 158 181"/>
+ <circle cx="276" cy="167" r="58" fill="#19563c" stroke="#e6f8a5" stroke-dasharray="6 3" stroke-width="2"/>
+ <path d="M46 191Q170 -52 276 167" stroke="#fff" fill="none" stroke-width="2.5"/>
+ <path d="M276 167Q300 115 325 154Q335 130 350 146L394 135" fill="none" stroke="#e6f8a5" stroke-width="2" stroke-dasharray="4 4"/>
+ <circle cx="46" cy="191" r="8"/><circle cx="276" cy="167" r="8" fill="#e6f8a5"/>
+ <path d="M222 189h108" stroke="#faf8ef"/>
+ <text x="249" y="211">6 feet</text>
+ <text x="92" y="207">10 yards</text><text x="259" y="80">First bounce</text>
+</svg>

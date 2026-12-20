@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 284" fill="#faf8ef" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="bold">
+ <path fill="#245f45" d="M10 154C3 43 138 28 229 64C309 94 421 8 430 129S337 258 232 225C148 196 24 273 10 154"/>
+ <rect x="310" y="96" width="65" height="87" rx="4" fill="#55863c"/>
+ <path d="M42 140H375" stroke="#faf8ef" stroke-dasharray="4 5"/>
+ <circle cx="310" cy="140" r="12" stroke="#fff" stroke-width="3" fill="#0c3528"/>
+ <circle cx="43" cy="140" r="8"/><circle cx="105" cy="140" r="8"/><circle cx="167" cy="140" r="8"/><circle cx="229" cy="140" r="8"/>
+ <g text-anchor="middle"><text x="43" y="176">25 ft</text><text x="105" y="176">20 ft</text><text x="167" y="176">15 ft</text><text x="229" y="176">10 ft</text></g>
+ <path d="M375 140v-34m-7 0h14M310 90V76h65v14" stroke="#e6f8a5" stroke-width="3" fill="none"/>
+ <text x="342" y="64" text-anchor="middle" fill="#e6f8a5">18 inches</text>
+ <text x="342" y="207" text-anchor="middle">Stop here</text>
+</svg>
