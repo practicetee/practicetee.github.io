@@ -344,3 +344,20 @@
     visibility: hidden;
   }
 }
+
+.bucket-counts {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(.8rem, 1.4vw, 1rem);
+  margin-block: 1.25rem;
+}
+.bucket-counts caption { text-align: left; padding-bottom: .6rem; font-weight: 650; }
+.bucket-counts :is(th,td) {
+  border-bottom: 1px solid currentColor;
+  padding: .6rem .08rem;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.bucket-counts th:first-child { background: var(--pine); color: var(--lime); }
