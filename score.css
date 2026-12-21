@@ -1,0 +1,75 @@
+@font-face{font-family:Poster;src:url(poster.woff2);font-weight:700;font-display:swap}
+@font-face{font-family:DM;src:url(sans.woff2);font-weight:100 1000;font-display:swap}
+*{box-sizing:border-box}
+[hidden],:empty:is(#message,#error){display:none!important}
+:root{--pine:#0c3528;--lime:#e6f8a5;--cream:#faf8ef;--line:#c8cbbd}
+body{margin:0;background:var(--cream);color:var(--pine);font:500 1.07rem/1.5 DM,system-ui,sans-serif;overflow-wrap:anywhere}
+header,.intro{background:var(--pine);color:var(--cream)}
+nav,footer,aside,.intro,.phone{display:flex;justify-content:space-between;align-items:center;gap:1rem}
+nav,footer,.intro,.phone,aside,#outcome,article{padding-inline:max(5%,(100% - 66rem)/2)}
+header{position:sticky;top:0;z-index:1;border-bottom:1px solid #ffffff29}
+nav,footer{padding-block:1rem;font-size:1rem}
+nav a{display:flex;align-items:center;gap:.5rem;text-decoration:none;letter-spacing:-.03em}
+a{color:inherit;font-weight:750;text-underline-offset:.2rem}
+button,.cta{display:inline-flex;align-items:center;justify-content:center;min-height:48px;background:var(--pine);color:var(--cream);font:750 1rem DM,sans-serif;padding:.85rem 1.2rem;border:none;border-radius:2rem;cursor:pointer;text-decoration:none}
+.cta{color:var(--pine);background:var(--lime)}
+:focus-visible{outline:3px solid #dc7822;outline-offset:3px}
+.intro{padding-block:clamp(2rem,6vw,6rem);gap:6%}
+.intro>div{flex:1;min-width:0}
+small{display:block;font-size:.78rem;text-transform:uppercase;font-weight:800;letter-spacing:.1em}
+em{font-style:normal;color:var(--lime)}
+h1,h2{margin:.7rem 0;font:700 clamp(4rem,7.4vw,7.4rem)/.92 Poster,Impact,sans-serif;text-transform:uppercase}
+h2{font-size:clamp(2.6rem,5vw,4.8rem)}
+p{margin:.8rem 0;max-width:55ch}
+.card{background:var(--cream);color:var(--pine);padding:clamp(1.1rem,3.4vw,2.5rem);border-top:.6rem solid var(--lime);border-radius:.35rem;box-shadow:0 12px 26px #001a131a}
+.card h2{font-size:2.45rem;margin:0}
+.card p,.fine{font-size:.93rem}
+.card label{display:flex;align-items:center;justify-content:space-between;font-size:1rem;gap:.5rem;border-top:1px solid var(--line);padding-block:.4rem}
+input,select{background:white;border:1px solid #8d9a91;border-radius:.4rem;color:var(--pine);min-height:46px;font:700 1.1rem DM,sans-serif;padding:.4rem;text-align:center;max-width:100%}
+input{width:4rem}
+.card button{width:100%}
+.visits,#chart{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem}
+.visits label{flex-direction:column;font-weight:650}
+.visits input{width:100%;font-size:1.6rem;min-width:0}
+#chart>div{display:flex;flex-direction:column-reverse;gap:2px}
+i{height:.36rem;background:#dce3d6;border-radius:.07rem}
+.made{background:#16734e}
+#chart{margin-bottom:1rem}
+#error{color:#962400}
+#message{font-weight:750}
+#outcome,article,.phone,aside{padding-block:clamp(2rem,5vw,4rem)}
+#outcome{background:var(--lime);scroll-margin-top:6rem}
+#schedule{display:grid;grid-template-columns:1fr 2fr;align-items:baseline;margin:1rem 0}
+#schedule>*{border-top:1px solid #123b2959;padding:.85rem .5rem .85rem 0;margin:0}
+#schedule:not(:has(h3)){display:block}
+.phone{background:#174d39;color:var(--cream);justify-content:center;gap:8%}
+.phone img{width:min(29%,14rem);border-radius:1.7rem;box-shadow:0 0 0 5px #072b21}
+.phone>div{max-width:30rem}
+article{max-width:100%}
+aside{border-block:1px solid var(--line);align-items:start}
+aside a{text-decoration:none}
+aside span{display:block;font-size:.95rem;font-weight:500}
+@media(min-width:761px){h1{font-size:clamp(3rem,6.3vw,6.4rem)}}
+@media(max-width:760px){
+ .intro,aside{display:grid;grid-template-columns:100%;gap:1.4rem}
+ .intro p{margin-bottom:.25rem}
+ .intro .card p{margin-bottom:.9rem}
+ nav{font-size:.94rem;padding-block:.65rem;gap:.4rem}
+ nav .cta{font-size:.89rem;padding:.5rem .8rem}
+ h1{font-size:clamp(3.35rem,15vw,5.7rem)}
+ #schedule{display:block}
+ #schedule p{border:none;padding-top:0}
+ .phone{display:block}
+ .phone img{float:right;width:31%;margin:0 0 1rem 1.1rem;border-radius:1rem}
+ .phone h2{font-size:2.25rem}
+ .phone .cta{width:100%}
+ footer{flex-wrap:wrap}
+}
+@media(max-width:360px){nav img{display:none}}
+@media print{
+ body:has(#outcome:not([hidden])) :is(header,footer,.intro,.phone,article,aside,button){display:none!important}
+ #outcome{padding:0;background:white;color:black}
+ #outcome:after{content:"Practice Tee    /    practicetee.app";display:block;margin-top:2rem}
+ h2{font-size:36pt}
+ body{font-size:12pt}
+}

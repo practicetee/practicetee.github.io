@@ -9,7 +9,7 @@
     <meta name="referrer" content="no-referrer" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>
-      Driving Range Bucket Planner | Free Golf Routine | Practice Tee
+      Driving Range Bucket Planner &amp; Time Calculator | Practice Tee
     </title>
     <meta
       name="description"
@@ -21,7 +21,7 @@
     />
     <meta
       property="og:title"
-      content="Driving Range Bucket Planner | Free Golf Routine"
+      content="Driving Range Bucket Planner &amp; Time Calculator"
     />
     <meta
       property="og:description"
@@ -47,6 +47,8 @@
     <link rel="stylesheet" href="routine.css" />
     <link rel="stylesheet" href="field-plan.css" />
     <script defer src="field-plan.js"></script>
+    <link rel="stylesheet" href="pace.css">
+    <script defer src="pace.js"></script>
   </head>
   <body>
     <header>
@@ -88,10 +90,15 @@
             <h1>Your driving <em>range routine</em></h1>
             <p>
               Standing over a half-full bucket? Count what’s left. Get a target
-              for every ball and a score you can try to beat.
+              for every ball and a score you can try to beat.</p><p>Have 30 minutes? Allow six for breaks. At 45 seconds a shot, you have time for 32 balls. Use the calculator for your pace.
             </p>
           </div>
           <div id="builder" hidden>
+<details id="timing"><summary>How many balls fit my time?</summary>
+<p>Time five shots, including setup. Divide by five for your seconds per shot.</p><label>Total minutes<input id="minutes" type="number" min="5" max="180" value="30" required></label>
+<label>Minutes for breaks<input id="rest" type="number" min="0" max="60" value="6" required></label>
+<label>Seconds per shot<input id="seconds" type="number" min="15" max="180" value="45" required></label>
+<output id="estimate" aria-live="polite"></output><button type="button" class="action" id="apply">Use estimate</button></details>
             <label
               >Balls left · 15 to 120<input
                 id="balls"
